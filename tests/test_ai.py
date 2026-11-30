@@ -157,3 +157,25 @@ def test_ai_trader_sees_post_fill_holdings(tmp_path, monkeypatch):
     assert len(prompts) == 2
     spy_line = next(l for l in prompts[1].splitlines() if l.startswith("SPY |"))
     assert not spy_line.rstrip().endswith("| 0%"), spy_line   # holds ~30% SPY after day-2 open fills
+
+
+def test_crypto_ai_daily_decisions_still_fill(tmp_path, monkeypatch):
+    """D-037: a daily-deciding crypto AI (orders wait one extra day) must still get its orders filled."""
+    import lab.data as data_mod
+    monkeypatch.setattr(live, "LEDGER_DIR", tmp_path)
+    arm = next(a for a in live.arms() if a.name == "crypto_ai_trader")
+    lg = Ledger(tmp_path / "events.jsonl")
+    fake = FakeClient({"weights": {"BTC-USD": 0.5, "ETH-USD": 0.0}, "rationale": "r", "key_news": [],
+                       "confidence": "low"})
+    closes = research.load_prices(CRYPTO_SLEEVE)[1]
+    days = list(closes.index[-6:-1])
+    real_panel = data_mod.panel
+    start = str(days[0].date())
+    for d in days:  # one nightly run per day, ~02:05 UTC the day after the crypto day closes
+        monkeypatch.setattr(data_mod, "panel", lambda syms, field="close", _d=d: real_panel(syms, field).loc[:_d])
+        now = datetime.combine((d + pd.Timedelta(days=1)).date(), datetime.min.time(), timezone.utc).replace(hour=2)
+        live.run_arm(arm, lg, start, ai_client=fake, now=now)
+    fills = [e for e in lg.events() if e["type"] == "fill"]
+    assert fills, "crypto AI orders never filled"
+    assert all(f["data"]["asset"] == "BTC-USD" for f in fills)
+    assert lg.verify()[0]

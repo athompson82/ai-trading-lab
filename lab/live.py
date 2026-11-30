@@ -80,7 +80,7 @@ def load_state(arm: Arm, start: str, now: datetime | None = None) -> dict:
         # Added mid-experiment: it starts from the day it is first switched on,
         # not from the forward-test start (it can't make decisions for the past).
         start = max(start, str((now or datetime.now(timezone.utc)).date() - timedelta(days=1)))
-    return {"arm": arm.name, "start": start, "last_date": None, "pending": None,
+    return {"arm": arm.name, "start": start, "last_date": None, "pending": None, "queue": [],
             "portfolio": Portfolio(cash=cfg.capital, peak_equity=cfg.capital).to_dict(),
             "equity": []}
 
@@ -158,10 +158,15 @@ def run_arm(arm: Arm, ledger: Ledger, start: str, ai_client=None, now: datetime 
         else:
             decide = first_day or is_rebalance_day(idx, i, cfg.rebalance)
 
-        # Pending orders wait for their first executable day (AI timing rule).
-        pending = st["pending"]
-        not_before = st.get("pending_not_before")
-        executable = pending is not None and (not_before is None or str(d.date()) >= not_before)
+        # Orders wait in a queue for their first executable day (AI timing rule, D-037).
+        # On a day several queued orders are due, the newest one wins (it used the most
+        # information available before that open); later orders keep waiting.
+        if "queue" not in st:  # state written before D-037
+            st["queue"] = [[st.get("pending_not_before"), st["pending"]]] if st.get("pending") else []
+        due = [o for o in st["queue"] if o[0] is None or str(d.date()) >= o[0]]
+        st["queue"] = [o for o in st["queue"] if not (o[0] is None or str(d.date()) >= o[0])]
+        pending = due[-1][1] if due else None
+        executable = pending is not None
 
         row = target.iloc[i].fillna(0.0).to_dict()
         ov, ai_meta, uses_ai = None, None, False
@@ -201,13 +206,13 @@ def run_arm(arm: Arm, ledger: Ledger, start: str, ai_client=None, now: datetime 
                                        "target": {k: (None if np.isnan(v) else round(v, 6))
                                                   for k, v in res.decision.items()},
                                        "risk_notes": res.notes, "overlay": ov, "overlay_meta": ai_meta})
-            st["pending"] = res.decision
-            st["pending_not_before"] = _first_executable_day(cfg, now) if uses_ai else None
-            if st["pending_not_before"]:
-                ledger.append("decision_timing", {"arm": arm.name, "date": str(d.date()),
-                                                  "executes_from": st["pending_not_before"]})
-        elif executable:
-            st["pending"], st["pending_not_before"] = None, None
+            nb = _first_executable_day(cfg, now) if uses_ai else None
+            st["queue"].append([nb, res.decision])
+            if nb:
+                ledger.append("decision_timing", {"arm": arm.name, "date": str(d.date()), "executes_from": nb})
+        # Latest queued order, shown on the dashboard as "next target".
+        st["pending"] = st["queue"][-1][1] if st["queue"] else None
+        st["pending_not_before"] = st["queue"][-1][0] if st["queue"] else None
         ledger.append("mark", {"arm": arm.name, "date": str(d.date()), "equity": round(res.equity, 4),
                                "cash": round(pf.cash, 4),
                                "weights": {k: round(v, 6) for k, v in res.weights.items()}})

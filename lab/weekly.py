@@ -100,11 +100,11 @@ def build(use_ai: bool = True, client=None) -> tuple[str, Path]:
           f"- AI calls this week: {len(ai_calls)} ({sum(1 for c in ai_calls if c.get('ok'))} succeeded); "
           f"API spend this month: ${month_cost:.2f} of the $50 stop.",
           f"- AI trader decisions this week: {len(ai_decisions)}."]
-    for x in ai_decisions[-4:]:
+    for x in ai_decisions:
         meta = x.get("overlay_meta") or {}
-        L.append(f"  - {x['date']} {_label(x['arm'])}: "
-                 + ", ".join(f"{k} {v:.0%}" for k, v in (x.get("target") or {}).items() if v)
-                 + f" (confidence {meta.get('confidence', '?')})")
+        held = ", ".join(f"{k} {v:.0%}" for k, v in (x.get("target") or {}).items() if v)
+        L.append(f"  - {x['date']} {_label(x['arm'])}: {held or 'all cash'}"
+                 f" (confidence {meta.get('confidence', '?')})")
     L += ["", "## Reliability", "",
           f"- Nightly runs completed: {rel['completed']} of {rel['expected']}; missed: "
           f"{', '.join(rel['missed'][-7:]) or 'none'}; data errors: {rel['errors']}.",
