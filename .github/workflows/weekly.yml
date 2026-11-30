@@ -29,14 +29,21 @@ jobs:
         with:
           python-version: "3.13"
           cache: pip
+      - name: Skip if this week's report already exists
+        id: guard
+        run: |
+          if [ -f "reports/weekly/$(date -u +%Y-%m-%d).md" ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; echo "Report for today already exists; skipping."; else echo "skip=false" >> "$GITHUB_OUTPUT"; fi
       - run: pip install -r requirements.txt
+        if: steps.guard.outputs.skip != 'true'
       - name: Build weekly report
+        if: steps.guard.outputs.skip != 'true'
         id: build
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           FORWARD_START: ${{ vars.FORWARD_START }}
         run: echo "path=$(python -m lab.weekly)" >> "$GITHUB_OUTPUT"
       - name: Commit report, candidate list and ledger
+        if: steps.guard.outputs.skip != 'true'
         run: |
           git config user.name "paper-trading-bot"
           git config user.email "actions@users.noreply.github.com"
@@ -44,6 +51,7 @@ jobs:
           git diff --cached --quiet || git commit -m "Weekly report $(date -u +%Y-%m-%d)"
           for i in 1 2 3 4; do git push && break; sleep $((i*10)); git pull --rebase; done
       - name: Post as GitHub issue (emails the owner)
+        if: steps.guard.outputs.skip != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
