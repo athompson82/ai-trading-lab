@@ -1,7 +1,7 @@
 {
  "arm": "crypto_bench_btc",
  "start": "2026-11-24",
- "last_date": "2026-11-29",
+ "last_date": "2026-11-30",
  "pending": {
   "BTC-USD": 1.0
  },
@@ -36,7 +36,19 @@
   [
    "2026-11-29",
    4979.133730920244
+  ],
+  [
+   "2026-11-30",
+   4945.963762573256
   ]
  ],
- "pending_not_before": null
+ "pending_not_before": null,
+ "queue": [
+  [
+   null,
+   {
+    "BTC-USD": 1.0
+   }
+  ]
+ ]
 }

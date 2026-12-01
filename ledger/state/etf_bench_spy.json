@@ -1,7 +1,7 @@
 {
  "arm": "etf_bench_spy",
  "start": "2026-11-24",
- "last_date": "2026-11-27",
+ "last_date": "2026-11-30",
  "pending": {
   "SPY": 1.0
  },
@@ -10,7 +10,7 @@
   "units": {
    "SPY": 7.105444060238166
   },
-  "peak_equity": 5175.037017952662
+  "peak_equity": 5207.722060629756
  },
  "equity": [
   [
@@ -24,7 +24,19 @@
   [
    "2026-11-27",
    5175.037017952662
+  ],
+  [
+   "2026-11-30",
+   5207.722060629756
   ]
  ],
- "pending_not_before": null
+ "pending_not_before": null,
+ "queue": [
+  [
+   null,
+   {
+    "SPY": 1.0
+   }
+  ]
+ ]
 }
