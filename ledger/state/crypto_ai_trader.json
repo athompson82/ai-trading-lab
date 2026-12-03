@@ -1,14 +1,16 @@
 {
  "arm": "crypto_ai_trader",
  "start": "2026-11-24",
- "last_date": "2026-12-01",
+ "last_date": "2026-12-02",
  "pending": {
-  "BTC-USD": 0.1,
+  "BTC-USD": 0.15,
   "ETH-USD": 0.0
  },
  "portfolio": {
-  "cash": 5000.0,
-  "units": {},
+  "cash": 4245.5,
+  "units": {
+   "BTC-USD": 0.012559292219713808
+  },
   "peak_equity": 5000.0
  },
  "equity": [
@@ -43,21 +45,25 @@
   [
    "2026-12-01",
    5000.0
-  ]
- ],
- "pending_not_before": "2026-12-03",
- "queue": [
+  ],
   [
    "2026-12-02",
-   {
-    "BTC-USD": 0.15,
-    "ETH-USD": 0.0
-   }
-  ],
+   4984.697112865885
+  ]
+ ],
+ "pending_not_before": "2026-12-04",
+ "queue": [
   [
    "2026-12-03",
    {
     "BTC-USD": 0.1,
+    "ETH-USD": 0.0
+   }
+  ],
+  [
+   "2026-12-04",
+   {
+    "BTC-USD": 0.15,
     "ETH-USD": 0.0
    }
   ]
