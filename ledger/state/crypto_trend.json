@@ -63,5 +63,6 @@
   ]
  ],
  "pending_not_before": null,
- "queue": []
+ "queue": [],
+ "ref_prices": {}
 }
