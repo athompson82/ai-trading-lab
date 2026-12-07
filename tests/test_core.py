@@ -119,3 +119,33 @@ def test_live_runner_reproduces_backtest(tmp_path, monkeypatch, sleeve):
     pd.testing.assert_series_equal(live_eq, bt.equity.reindex(live_eq.index), check_names=False,
                                    check_freq=False, rtol=1e-9)
     assert lg.verify()[0]
+
+
+def test_dividend_rescale_keeps_value(tmp_path, monkeypatch):
+    """D-040: when the provider rescales past adjusted prices, held units are rescaled so value is kept."""
+    import lab.data as data_mod
+    from lab import live
+    monkeypatch.setattr(live, "LEDGER_DIR", tmp_path)
+    arm = next(a for a in live.arms() if a.name == "etf_bench_spy")
+    lg = Ledger(tmp_path / "events.jsonl")
+    closes = research.load_prices(ETF_SLEEVE)[1]
+    d0, d1 = closes.index[-6], closes.index[-3]
+    real_panel = data_mod.panel
+    monkeypatch.setattr(data_mod, "panel", lambda syms, field="close": real_panel(syms, field).loc[:d1])
+    live.run_arm(arm, lg, str(d0.date()))
+    before = json.loads((tmp_path / "state" / "etf_bench_spy.json").read_text())
+    value_before = before["equity"][-1][1]
+    # Simulate an ex-dividend restatement: every past price scaled down 2%, then one more day.
+    d2 = closes.index[-2]
+    monkeypatch.setattr(data_mod, "panel",
+                        lambda syms, field="close": real_panel(syms, field).loc[:d2].mul(0.98).where(
+                            real_panel(syms, field).loc[:d2].index.to_series().lt(d2).values[:, None],
+                            real_panel(syms, field).loc[:d2]))
+    live.run_arm(arm, lg, str(d0.date()))
+    adj = [e for e in lg.events() if e["type"] == "price_adjustment"]
+    assert adj and adj[0]["data"]["unit_factor"] == pytest.approx(1 / 0.98, rel=1e-6)
+    after = json.loads((tmp_path / "state" / "etf_bench_spy.json").read_text())
+    # Restating history down 2% with d2's price unchanged is a 2% dividend paid on d2:
+    # the value must follow the adjusted total return P2 / (0.98 * P1), dividend included.
+    total_ret = closes.at[d2, "SPY"] / (0.98 * closes.at[d1, "SPY"]) - 1
+    assert after["equity"][-1][1] == pytest.approx(value_before * (1 + total_ret), rel=0.002)

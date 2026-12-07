@@ -145,6 +145,19 @@ def run_arm(arm: Arm, ledger: Ledger, start: str, ai_client=None, now: datetime 
 
     st = load_state(arm, start, now)
     pf = Portfolio.from_dict(st["portfolio"])
+    # D-040: the data provider rescales past adjusted prices when a dividend or split occurs.
+    # Rescale held units by the same factor so the position's value (and the dividend) is kept.
+    for a, (ref_date, ref_px) in (st.get("ref_prices") or {}).items():
+        u = pf.units.get(a, 0.0)
+        ts = pd.Timestamp(ref_date)
+        if not u or ts not in closes.index or a not in closes.columns:
+            continue
+        new_px = closes.at[ts, a]
+        if np.isfinite(new_px) and new_px > 0 and ref_px > 0 and abs(new_px / ref_px - 1) > 1e-9:
+            pf.units[a] = u * ref_px / new_px
+            ledger.append("price_adjustment", {"arm": arm.name, "asset": a, "date": ref_date,
+                                               "old_price": ref_px, "new_price": float(new_px),
+                                               "unit_factor": ref_px / float(new_px)})
     eq_hist = [e for _, e in st["equity"]]
     last = pd.Timestamp(st["last_date"]) if st["last_date"] else None
     todo = [i for i, d in enumerate(idx) if d >= pd.Timestamp(st["start"]) and (last is None or d > last)]
@@ -219,6 +232,10 @@ def run_arm(arm: Arm, ledger: Ledger, start: str, ai_client=None, now: datetime 
         st["equity"].append([str(d.date()), res.equity])
         st["last_date"] = str(d.date())
         st["portfolio"] = pf.to_dict()
+    if st["last_date"]:
+        ld = pd.Timestamp(st["last_date"])
+        st["ref_prices"] = {a: [st["last_date"], float(last_close.at[ld, a])]
+                            for a, u in pf.units.items() if u and a in last_close.columns and ld in last_close.index}
     save_state(st)
     return {"arm": arm.name, "days_processed": len(todo), "last_date": st["last_date"],
             "equity": st["equity"][-1][1] if st["equity"] else cfg.capital}

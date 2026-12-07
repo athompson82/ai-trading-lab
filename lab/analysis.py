@@ -50,18 +50,18 @@ def _prices(cfg: SleeveConfig, start: str):
 def _simulate(cfg, opens, closes, marks, cash, decisions: dict[pd.Timestamp, tuple[dict, pd.Timestamp]]):
     """decisions: {decision_date: (weights, first_execution_date)}. Returns an equity Series."""
     pf = Portfolio(cash=cfg.capital, peak_equity=cfg.capital)
-    eq_hist, pending, not_before = [], None, None
+    eq_hist, queue = [], []  # [(decision_date, not_before or None, weights)], as in live (D-037, D-039)
     idx = closes.index
     for i, d in enumerate(idx):
-        executable = pending is not None and (not_before is None or d >= not_before)
-        res = step(pf, pending if executable else None, d, opens.iloc[i].to_dict(),
-                   marks.iloc[i - 1].to_dict() if i else {}, marks.iloc[i].to_dict(), closes.iloc[i].to_dict(),
-                   {}, float(cash.iloc[i]) if cash is not None else 0.0, cfg, eq_hist, decide=False)
-        if executable:
-            pending = None
+        due = [o for o in queue if (o[1] is None and d > o[0]) or (o[1] is not None and d >= o[1])]
+        queue = [o for o in queue if all(o is not x for x in due)]
+        pending = due[-1][2] if due else None
+        step(pf, pending, d, opens.iloc[i].to_dict(),
+             marks.iloc[i - 1].to_dict() if i else {}, marks.iloc[i].to_dict(), closes.iloc[i].to_dict(),
+             {}, float(cash.iloc[i]) if cash is not None else 0.0, cfg, eq_hist, decide=False)
         if d in decisions:
             w, nb = decisions[d]
-            pending, not_before = w, nb
+            queue.append((d, nb, w))
     return pd.Series(eq_hist, index=idx)
 
 
@@ -205,9 +205,12 @@ def _simulate_cost_by_asset(cfg, opens, closes, marks, cash, decisions, per_asse
     """Like _simulate, but each asset can carry its own per-side cost. Returns (equity, costs_paid)."""
     from .engine import execute
     pf = Portfolio(cash=cfg.capital, peak_equity=cfg.capital)
-    eq, pending, paid = [], None, 0.0
+    eq, paid, queue = [], 0.0, []
     idx = closes.index
     for i, d in enumerate(idx):
+        due = [o for o in queue if d > o[0]]
+        queue = [o for o in queue if all(o is not x for x in due)]
+        pending = due[-1][1] if due else None
         if pending is not None:
             for a, c in per_asset_cost.items():   # trade asset groups at their own cost
                 sub = {k: v for k, v in pending.items() if per_asset_cost.get(k, CAD_COST) == c and k == a}
@@ -215,12 +218,11 @@ def _simulate_cost_by_asset(cfg, opens, closes, marks, cash, decisions, per_asse
                     fills = execute(pf, sub, opens.iloc[i].to_dict(), d, _cfg_with_cost(cfg, c),
                                     ref_prices=marks.iloc[i - 1].to_dict() if i else {})
                     paid += sum(f.cost_usd for f in fills)
-            pending = None
         if cash is not None and pf.cash > 0:
             pf.cash *= 1 + float(cash.iloc[i])
         eq.append(pf.equity(marks.iloc[i].to_dict()))
         if d in decisions:
-            pending = decisions[d]
+            queue.append((d, decisions[d]))
     return pd.Series(eq, index=idx), paid
 
 
