@@ -1,8 +1,11 @@
 {
  "arm": "crypto_trend",
  "start": "2026-11-24",
- "last_date": "2026-12-06",
- "pending": null,
+ "last_date": "2026-12-07",
+ "pending": {
+  "BTC-USD": 0.0,
+  "ETH-USD": 0.0
+ },
  "portfolio": {
   "cash": 5000.0,
   "units": {},
@@ -60,9 +63,21 @@
   [
    "2026-12-06",
    5000.0
+  ],
+  [
+   "2026-12-07",
+   5000.0
   ]
  ],
  "pending_not_before": null,
- "queue": [],
+ "queue": [
+  [
+   null,
+   {
+    "BTC-USD": 0.0,
+    "ETH-USD": 0.0
+   }
+  ]
+ ],
  "ref_prices": {}
 }
