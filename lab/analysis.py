@@ -116,6 +116,87 @@ def percentile_rank(baseline: pd.DataFrame, value: float, col: str = "return") -
     return float((baseline[col] < value).mean() * 100)
 
 
+# --------------------------------------------------------------------------- 2b. exposure-matched random baseline
+# Report-only (D-041, addendum A3). Separate from the frozen random baseline above, which it does not change.
+MATCHED_SEED = 20261214
+
+
+def _random_matched(rng, target: dict, cap: float) -> dict:
+    """Random weights on the same tradable assets with the same total invested exposure.
+    Frozen assets (None/NaN in the real target) stay frozen. Caps are respected by water-filling."""
+    live = [a for a, v in target.items() if v is not None and np.isfinite(v)]
+    out = {a: np.nan for a in target if a not in live}
+    expo = float(sum(target[a] for a in live))
+    if not live or expo <= 1e-12:
+        out.update({a: 0.0 for a in live})
+        return out
+    expo = min(expo, cap * len(live))
+    w = rng.dirichlet(np.ones(len(live))) * expo
+    for _ in range(len(live)):  # move any excess over the cap to the uncapped assets
+        over = np.maximum(w - cap, 0.0)
+        if over.sum() <= 1e-12:
+            break
+        w = np.minimum(w, cap)
+        room = (w < cap - 1e-12)
+        w[room] += over.sum() * w[room] / w[room].sum() if w[room].sum() > 0 else over.sum() / room.sum()
+    out.update(dict(zip(live, w)))
+    return out
+
+
+def matched_random_baseline(events: list[dict], arm: str, start: str, n: int = N_RANDOM) -> pd.DataFrame | None:
+    """n portfolios that trade on the arm's own decision dates and timing, hold the same total
+    exposure at every decision, but pick the assets at random. Same costs, caps and band."""
+    sleeve = "etf_trend" if arm.startswith("etf") else "crypto_trend"
+    cfg = SLEEVES[sleeve]
+    decs = [e["data"] for e in events if e["type"] == "decision" and e["data"]["arm"] == arm
+            and e["data"]["date"] >= start]
+    if not decs:
+        return None
+    timing = {e["data"]["date"]: e["data"]["executes_from"] for e in events
+              if e["type"] == "decision_timing" and e["data"]["arm"] == arm}
+    opens, closes, marks, cash = _prices(cfg, start)
+    if len(closes) < 3:
+        return None
+    rng = np.random.default_rng(MATCHED_SEED)
+    rows = []
+    for _ in range(n):
+        decisions = {pd.Timestamp(x["date"]): (_random_matched(rng, x["target"], cfg.max_weight),
+                                               pd.Timestamp(timing[x["date"]]) if x["date"] in timing else None)
+                     for x in decs}
+        eq = _simulate(cfg, opens, closes, marks, cash, decisions)
+        rows.append({"return": eq.iloc[-1] / eq.iloc[0] - 1})
+    return pd.DataFrame(rows)
+
+
+def matched_random(events: list[dict], state_dir: Path, start: str) -> dict:
+    """For each strategy arm: where its real return ranks among exposure-matched random portfolios."""
+    out = {}
+    for f in sorted(state_dir.glob("*.json")):
+        st = json.loads(f.read_text())
+        arm = st["arm"]
+        if "_bench" in arm:
+            continue
+        decs = [e["data"] for e in events if e["type"] == "decision" and e["data"]["arm"] == arm
+                and e["data"]["date"] >= start]
+        avg_expo = float(np.mean([sum(v for v in x["target"].values() if v is not None) for x in decs])) if decs else 0.0
+        if avg_expo < 0.01:
+            out[arm] = {"status": "no_exposure", "avg_exposure": avg_expo}
+            continue
+        base = matched_random_baseline(events, arm, start)
+        eq = pd.Series([v for _, v in st["equity"]], index=pd.to_datetime([d for d, _ in st["equity"]]))
+        eq = eq[eq.index >= pd.Timestamp(start)]
+        # Rank the arm's own decisions replayed through the SAME simulator as the random portfolios,
+        # so accounting differences (e.g. dividends lost before D-040) cannot favour either side.
+        rp = replay(events, arm, start=start)
+        if base is None or base.empty or len(eq) < 2 or rp is None or len(rp) < 2:
+            continue
+        ret = float(rp.iloc[-1] / rp.iloc[0] - 1)
+        out[arm] = {"status": "ok", "return": ret, "live_return": float(eq.iloc[-1] / eq.iloc[0] - 1),
+                    "avg_exposure": avg_expo, "n": len(base),
+                    "beats_pct_of_matched": percentile_rank(base, ret),
+                    "pct": {str(p): float(np.percentile(base["return"], p)) for p in (5, 50, 95)}}
+    return out
+
 # --------------------------------------------------------------------------- 3. cost sensitivity
 def _cfg_with_cost(cfg: SleeveConfig, per_side: float) -> SleeveConfig:
     return replace(cfg, costs=CostModel(fee=per_side, half_spread=0.0, slippage=0.0,
@@ -303,4 +384,8 @@ def build(ledger_path: Path, state_dir: Path, start: str | None) -> dict:
             "pct": {str(p): float(np.percentile(base["return"], p)) for p in (5, 25, 50, 75, 95)},
             "ranks": ranks,
         }
+    try:  # report-only, additive (D-041); never alters the outputs above
+        out["random_matched"] = matched_random(events, state_dir, start)
+    except Exception as exc:
+        out["random_matched"] = {"error": f"{type(exc).__name__}: {exc}"}
     return out

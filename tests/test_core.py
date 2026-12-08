@@ -149,3 +149,42 @@ def test_dividend_rescale_keeps_value(tmp_path, monkeypatch):
     # the value must follow the adjusted total return P2 / (0.98 * P1), dividend included.
     total_ret = closes.at[d2, "SPY"] / (0.98 * closes.at[d1, "SPY"]) - 1
     assert after["equity"][-1][1] == pytest.approx(value_before * (1 + total_ret), rel=0.002)
+
+
+# ----------------------------------------------------------------- exposure-matched random baseline (D-041)
+def test_matched_random_keeps_exposure_caps_and_frozen_assets():
+    from lab.analysis import _random_matched
+    rng = np.random.default_rng(1)
+    target = {"SPY": 0.3, "TLT": 0.25, "GLD": None, "IEF": 0.0, "VNQ": 0.2}
+    for _ in range(200):
+        w = _random_matched(rng, target, cap=0.3)
+        assert np.isnan(w["GLD"])                                   # frozen stays frozen
+        live = [v for k, v in w.items() if k != "GLD"]
+        assert sum(live) == pytest.approx(0.75, abs=1e-9)          # same total exposure
+        assert max(live) <= 0.3 + 1e-9 and min(live) >= 0.0        # caps, long only
+    assert all(v == 0.0 for v in _random_matched(rng, {"BTC-USD": 0.0, "ETH-USD": 0.0}, 0.5).values())
+
+
+def test_matched_random_is_additive_to_build(tmp_path):
+    """The new comparison must not change any existing analysis output."""
+    from lab import analysis
+    from pathlib import Path
+    ledger = Path(__file__).resolve().parents[1] / "ledger" / "events.jsonl"
+    if not ledger.exists():
+        pytest.skip("no live ledger in this checkout")
+    events = [json.loads(l) for l in ledger.read_text().splitlines() if l.strip()]
+    start = next((e["data"]["start"] for e in events if e["type"] == "run_start"), None)
+    if not start:
+        pytest.skip("trial not started")
+    state = ledger.parent / "state"
+    orig = analysis.matched_random
+    with_new = analysis.build(ledger, state, start)
+    analysis.matched_random = lambda *a, **k: {}
+    try:
+        without = analysis.build(ledger, state, start)
+    finally:
+        analysis.matched_random = orig
+    assert "random_matched" in with_new
+    for k in without:
+        if k != "random_matched":
+            assert with_new[k] == without[k]

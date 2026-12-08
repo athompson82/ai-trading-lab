@@ -86,6 +86,21 @@ def build(use_ai: bool = True, client=None) -> tuple[str, Path]:
             name = "AI trader, pure AI choices (shadow)" if a.endswith("_pure") else LABELS.get(a, a)
             L.append(f"- {name}: {v['return']:+.2%}, beat {v['beats_pct_of_random']:.0f}% of random")
         L.append("")
+    rm = an.get("random_matched") or {}
+    if rm and "error" not in rm:
+        L += ["## Better than luck, at the same exposure? (report-only, not scored)", "",
+              "_1,000 random portfolios per system trade on that system's own decision dates, with the same "
+              "amount invested each time, but pick the ETFs or coins at random. This asks whether the system "
+              "picked better assets than chance, separately from how much it invested. Returns are the system's "
+              "own decisions replayed in the same simulator._", ""]
+        for a, v in rm.items():
+            if v.get("status") == "no_exposure":
+                L.append(f"- {_label(a)}: stayed in cash, so there is no asset choice to test yet.")
+            elif v.get("status") == "ok":
+                L.append(f"- {_label(a)}: {v['return']:+.2%} (average {v['avg_exposure']:.0%} invested); "
+                         f"random at the same exposure {v['pct']['5']:+.1%} to {v['pct']['95']:+.1%}; "
+                         f"beat {v['beats_pct_of_matched']:.0f}% of them")
+        L.append("")
     if an.get("costs"):
         L += ["## Cost sensitivity (same decisions, cheaper trading)", ""]
         for arm, sc in an["costs"].items():
