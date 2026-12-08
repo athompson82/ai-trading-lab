@@ -71,3 +71,26 @@ observation track, not as a candidate strategy.**
   - charged 0.08% per side, on paper;
   - kept fully separate from the scored trial and the Signal Lab.
 - The workflow and scheduling are left for the owner's decision.
+
+## Decision (2026-12-08): not started now
+
+The owner left the watchlist optional and paper-only. Claude decided **not to
+start it now**:
+
+- **The forward record would not be lost by waiting.**
+  - The rules are fully mechanical and frozen here: S0, top 3 of the 9 ETFs,
+    formed every 20 trading days, filled at the next open, 0.08% per side.
+  - They use only end-of-day prices, with no judgement or AI.
+  - So the forward record from 2026-12-08 onward can be computed later
+    exactly as it would have been logged.
+  - The formation dates continue the backtest's 20-day grid from 2026-10-23:
+    the next formation dates are 2026-11-20, 2026-12-21, and so on.
+- **The "does the process work" question is already covered.** The scored
+  trial already tests the same pieces daily: next-open fills, the cost model
+  and adjusted prices.
+- **Four outcomes cannot separate this weak edge from luck.**
+- **Fewer moving parts** while scoring starts (14 Dec) and the Signal Lab
+  starts (15 Dec).
+
+Revisit at the day-60 review. If started then, the record runs from
+2026-12-08 using exactly these rules.
