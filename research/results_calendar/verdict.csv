@@ -1,0 +1,4 @@
+effect,1 real (t>=2.4),2 still alive,3 worth trading,verdict
+E1,False,False,False,not a candidate
+E2,False,True,False,not a candidate
+E3,False,True,False,not a candidate
