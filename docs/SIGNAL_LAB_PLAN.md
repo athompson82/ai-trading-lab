@@ -114,9 +114,65 @@ Otherwise the simple rule (if it passes on its own) goes forward, and the
 model's result is reported as "did not add value". That is a normal outcome:
 in finance, simple rules often match or beat complex models.
 
-## Later phases (only if phase 1 justifies them)
+## Phase 2: filing changes ("Lazy Prices") with an AI reader (added 2026-12-11, owner approved)
+
+**When:** after the phase 1 historical test is finished, whether it passes or
+fails, at about the February interim. Phase 2 reuses phase 1's SEC data
+pipeline. It does not depend on insider buying working.
+
+### Idea and evidence
+- Cohen, Malloy & Nguyen ("Lazy Prices", *Journal of Finance*, 2020) found
+  that companies whose annual or quarterly report text changes a lot from
+  the previous year's go on to underperform for months.
+  - The effect was strongest in the risk-factor and legal sections.
+  - Their sample ran 1995–2014. A portfolio buying "non-changers" and
+    shorting "changers" earned large returns before costs.
+- The effect is slow, because investors rarely read 200-page filings.
+  Daily timing is enough.
+- **Risk:** the paper circulated from 2018, so the effect may have weakened.
+  The test reports results after publication separately.
+
+### Three systems compared
+- **S, text similarity (the paper's method; no AI, free):**
+  - Measure how similar each company's new 10-K or 10-Q is to the same
+    filing a year earlier, overall and for the risk-factor section (Item 1A).
+  - Each month, hold the 20 least-changed companies among those that filed
+    in the last 3 months. Equal weight, held 3 months.
+  - Long only.
+  - The "most-changed" group is reported, and used only as an *avoid list*.
+- **A, AI reader (challenger):**
+  - The same filings. Claude reads only the sections S flags as changed and
+    answers fixed questions in a fixed JSON format, such as: new or removed
+    risks? new litigation? going-concern or liquidity language? severity
+    1–5.
+  - Companies with severe new risks are excluded from S's picks.
+  - Only the changed passages are sent, to keep costs down.
+- **R, random picks:** among the same filers, 1,000 draws with a fixed seed.
+
+### Testing
+- **History, S:** text similarity on EDGAR filings for the phase 1 universe.
+  Development data comes before the holdout; the holdout test is run once,
+  with costs and the trial registry, as in phase 1.
+- **History, A:** the AI reader cannot be fully tested on history, because
+  the model may "know" what happened next. That would be look-ahead bias.
+  So A is tested:
+  - on a small history sample, used only for a cost estimate and a sanity
+    check, never as evidence;
+  - **forward-only**, as a paper portfolio next to S.
+- **Decision rules:** fixed in the phase 2 pre-registration before any
+  results. The same pattern as phase 1:
+  - beat random picks and the simple version;
+  - not driven by one period;
+  - survives 2× costs.
+
+### Budget
+- **S costs US$0.**
+- **A has its own cap of US$20 a month.** It is enforced in code like the
+  trial's AI budget guard, and the trial's US$60 cap is unchanged. If the cap
+  is reached, A pauses for the rest of the month and logs that it did.
+
+## Later phases (only if earlier phases justify them)
 - Post-earnings drift: EDGAR XBRL earnings data.
-- AI reading 8-K filings (forward-only).
 - Combine surviving signals.
 
 ## Needed from the owner at start
