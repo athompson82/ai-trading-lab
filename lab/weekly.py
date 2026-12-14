@@ -17,7 +17,7 @@ from pathlib import Path
 import pandas as pd
 
 from . import ai, analysis
-from .dashboard import LABELS, collect, phase, reliability
+from .dashboard import LABELS, SCORED_START, collect, phase, reliability
 from .ledger import Ledger
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -40,7 +40,10 @@ def _stats(d: dict, week_start: date) -> list[dict]:
         before = s[s.index < pd.Timestamp(week_start)]
         base_w = before.iloc[-1] if len(before) else s.iloc[0]
         fills = [f for f in d["fills"] if f["arm"] == arm and str(f["date"])[:10] >= str(week_start)]
-        rows.append({"arm": arm, "value": s.iloc[-1], "week": s.iloc[-1] / base_w - 1,
+        pre = s[s.index < pd.Timestamp(SCORED_START)]
+        scored = (s.iloc[-1] / (pre.iloc[-1] if len(pre) else 5000.0) - 1
+                  if (s.index >= pd.Timestamp(SCORED_START)).any() else None)
+        rows.append({"arm": arm, "value": s.iloc[-1], "week": s.iloc[-1] / base_w - 1, "scored": scored,
                      "total": s.iloc[-1] / 5000.0 - 1, "max_dd": float((s / s.cummax() - 1).min()),
                      "trades_week": len(fills), "costs_week": sum(f["cost_usd"] for f in fills)})
     return rows
@@ -67,14 +70,15 @@ def build(use_ai: bool = True, client=None) -> tuple[str, Path]:
          "> Simulated money only. One week of results is mostly noise; the questions this report answers are "
          "*is it working as designed*, *what is it costing*, and *is anything better than luck yet*.", "",
          "## Performance", "",
-         "| Portfolio | Value | This week | Since start | Worst drop | Trades (week) | Costs (week) |",
-         "|---|---:|---:|---:|---:|---:|---:|"]
+         "| Portfolio | Value | This week | Scored (from 14 Dec) | Since 24 Nov (incl. shakedown) | Worst drop | Trades (week) | Costs (week) |",
+         "|---|---:|---:|---:|---:|---:|---:|---:|"]
     if not rows:
         L.append("| _All portfolios_ | $5,000.00 each | n/a | n/a | n/a | 0 | $0.00 |")
         L += ["", "_No completed trading days yet. Every portfolio starts at US$5,000 in cash; the first decisions "
                   "are made at the first nightly run after the forward start date._"]
     for r in rows:
-        L.append(f"| {_label(r['arm'])} | ${r['value']:,.2f} | {r['week']:+.2%} | {r['total']:+.2%} | "
+        sc = "n/a" if r["scored"] is None else f"{r['scored']:+.2%}"
+        L.append(f"| {_label(r['arm'])} | ${r['value']:,.2f} | {r['week']:+.2%} | {sc} | {r['total']:+.2%} | "
                  f"{r['max_dd']:.1%} | {r['trades_week']} | ${r['costs_week']:,.2f} |")
     L += ["", "## Better than luck?", ""]
     if not an.get("random"):
@@ -129,6 +133,10 @@ def build(use_ai: bool = True, client=None) -> tuple[str, Path]:
           f"- Risk-manager actions this week: {len(risk_notes)}."]
     for arm, dt, n in risk_notes[:10]:
         L.append(f"  - {dt} {_label(arm)}: {n}")
+    if any("overlay scaled" in n for _, _, n in risk_notes):
+        L.append("  - _Note: the News Guard's cuts change the target, but a holding is only traded when its target "
+                 "moves by at least 10 points of the portfolio (the no-trade band that keeps costs down). Smaller cuts "
+                 "cause no trade, so the News Guard can match the plain Trend Follower exactly._")
 
     facts = "\n".join(L)
     review = None

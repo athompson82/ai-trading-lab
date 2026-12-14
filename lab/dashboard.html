@@ -167,7 +167,7 @@ footer{font-size:13px;color:var(--muted)}footer a{color:var(--text-2)}
 <section class="card"><details><summary>New to this? How to read this page</summary>
   <div class="small" style="margin-top:10px;display:flex;flex-direction:column;gap:8px;max-width:72ch">
     <p><strong>The four systems</strong> each get US$5,000 of pretend money in two markets: US ETFs (funds holding stocks, bonds, gold and more) and crypto (Bitcoin and Ether). They use the same costs and safety limits, so differences come from their decisions.</p>
-    <p><strong>Return</strong>: gain or loss since the start. <strong>Worst drop</strong> (drawdown): the biggest fall from a peak. <strong>Volatility</strong>: how much the value swings. <strong>Sharpe</strong>: return per unit of risk, around 0.5 is typical for stocks long-term.</p>
+    <p><strong>Return</strong>: gain or loss since the start (24 Nov, including the 3-week unscored shakedown). <strong>Scored</strong>: gain or loss since the 90-day scored window began on 14 Dec; this is the number the experiment is judged on. <strong>Worst drop</strong> (drawdown): the biggest fall from a peak. <strong>Volatility</strong>: how much the value swings. <strong>Sharpe</strong>: return per unit of risk, around 0.5 is typical for stocks long-term.</p>
     <p><strong>How to judge it.</strong> Over weeks, results are mostly luck. Look for: reliable running, smaller drops than Buy &amp; Hold, and a high "Better than luck?" score that holds up. Scoring counts from 14 December for 90 days.</p>
   </div></details></section>
 
@@ -268,11 +268,11 @@ function renderChart(){
 }
 
 // ---------- table
-const COLS=[["name","Portfolio",0],["value","Value",1],["ret","Return",1],["week","This week",1],["mdd","Worst drop",1],["vol","Volatility",1],["sharpe","Sharpe",1],["luck","Beat % random",1],["trades","Trades",1],["costs","Costs paid",1],["cash","Cash now",1]];
+const COLS=[["name","Portfolio",0],["value","Value",1],["ret","Return since 24 Nov",1],["scored","Scored (from 14 Dec)",1],["week","This week",1],["mdd","Worst drop",1],["vol","Volatility",1],["sharpe","Sharpe",1],["luck","Beat % random",1],["trades","Trades",1],["costs","Costs paid",1],["cash","Cash now",1]];
 let sortKey="ret",sortDir=-1;
 function renderTable(){
   const rows=armsOf(market).slice().sort((a,b)=>{const x=a[sortKey],y=b[sortKey];if(x==null)return 1;if(y==null)return -1;return (x>y?1:x<y?-1:0)*sortDir;});
-  const fmt={value:usd,ret:(v)=>`<span class="${cls(v)}">${pct(v)}</span>`,week:(v)=>`<span class="${cls(v)}">${pct(v)}</span>`,mdd:(v)=>pct(v),vol:(v)=>v==null?"—":(v*100).toFixed(0)+"%",
+  const fmt={value:usd,ret:(v)=>`<span class="${cls(v)}">${pct(v)}</span>`,scored:(v)=>v==null?"—":`<span class="${cls(v)}">${pct(v)}</span>`,week:(v)=>`<span class="${cls(v)}">${pct(v)}</span>`,mdd:(v)=>pct(v),vol:(v)=>v==null?"—":(v*100).toFixed(0)+"%",
     sharpe:(v)=>v==null?"—":v.toFixed(2),luck:(v)=>v==null?"—":Math.round(v)+"%",trades:(v)=>v??0,costs:usd,cash:(v)=>v==null?"—":Math.round(v*100)+"%"};
   $("table").innerHTML=`<thead><tr>${COLS.map(([k,l,n])=>`<th class="${n?"num":""}"><button data-k="${k}" aria-label="Sort by ${l}">${l}</button></th>`).join("")}</tr></thead><tbody>`+
     rows.map(p=>`<tr><td><span class="sw" style="background:${colorOf(p)}"></span>${esc(p.name)}</td>${COLS.slice(1).map(([k])=>`<td class="num">${fmt[k](p[k])}</td>`).join("")}</tr>`).join("")+"</tbody>";

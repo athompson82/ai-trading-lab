@@ -157,7 +157,12 @@ def _stats(eq: list, ppy: int) -> dict:
         sharpe = mu / sd * math.sqrt(ppy) if sd > 0 else None
     wk = 5 if ppy == 252 else 7
     week = vals[-1] / vals[-1 - wk] - 1 if len(vals) > wk else vals[-1] / 5000 - 1
-    return {"value": vals[-1], "ret": vals[-1] / 5000 - 1, "week": week, "mdd": mdd, "vol": vol, "sharpe": sharpe}
+    # Scored-window return (D-044): from the last value before the scored window began.
+    before = [v for d, v in eq if str(d) < str(SCORED_START)]
+    scored_days = sum(1 for d, _ in eq if str(d) >= str(SCORED_START))
+    scored = vals[-1] / (before[-1] if before else 5000.0) - 1 if scored_days else None
+    return {"value": vals[-1], "ret": vals[-1] / 5000 - 1, "scored": scored, "week": week, "mdd": mdd, "vol": vol,
+            "sharpe": sharpe}
 
 
 def _headline(ports: dict) -> str:
