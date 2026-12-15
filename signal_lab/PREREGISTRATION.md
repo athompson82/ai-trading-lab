@@ -223,3 +223,28 @@ tried.
 Approved in outline by the owner: plan on 2026-11-23, learning model on
 2026-12-11, and network access on 2026-12-15. This document fixes the
 details before any data is seen.
+
+## Amendment A1 (2026-12-15, before any SEC or price data was downloaded)
+
+**Why:** Tiingo's free plan allows 500 distinct symbols a month, and the
+main trial uses the same account (about 14 symbols a day). Fetching all 503
+SPY holdings, plus SPY and BIL, could block the main trial's daily data.
+The main trial takes priority.
+
+**Changes.** No rules about signals, model, costs or decisions change.
+
+1. **One share class per company.** Where a company has two classes in the
+   index (e.g. GOOGL/GOOG), keep the one with the larger SPY weight.
+2. **Prices are fetched only for companies with at least one qualifying
+   purchase** (§2) in the SEC data from 2006 on. Other companies can never
+   be picked by S, M or R, so leaving them out changes no system's result.
+   - The *equal-weight universe* context benchmark (§5) therefore covers
+     only those companies, and is labelled that way.
+3. **Monthly cap:** the Signal Lab fetches at most **450** distinct Tiingo
+   symbols in any calendar month. Anything left over waits for the next
+   month. The count is logged in `signal_lab/data/MANIFEST.csv`.
+   - This may delay the development results to early January. It does not
+     change them.
+
+**Universe snapshot:** SPY holdings as of 14-Dec-2026, 503 tickers,
+`signal_lab/data/spy_holdings.xlsx`, SHA-256 c196dafa7d96b7ac.
