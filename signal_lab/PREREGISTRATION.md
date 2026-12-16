@@ -248,3 +248,27 @@ The main trial takes priority.
 
 **Universe snapshot:** SPY holdings as of 14-Dec-2026, 503 tickers,
 `signal_lab/data/spy_holdings.xlsx`, SHA-256 c196dafa7d96b7ac.
+
+## Amendment A2 (2026-12-16, before any backtest code ran or any result was seen)
+
+**Cost model correction.** §4 said "0.08% per side (the main trial's ETF cost
+model), with a US$1 minimum per trade". The main trial's model (`ETF_COSTS`
+in `lab/config.py`) has no minimum fee. Its US$25 figure is a minimum trade
+*size*: smaller trades are skipped. A US$1 minimum fee would contradict the
+stated intent ("the main trial's ETF cost model"). On positions of about
+US$83 (US$5,000 ÷ 3 cohorts ÷ 20 stocks), it would cost over 1% per trade.
+
+**Corrected:** 0.08% per side on every trade, trades under US$25 skipped,
+exactly `ETF_COSTS`. The 2× cost version is 0.16% per side. Fractional
+shares are assumed, as most commission-free brokers offer.
+
+**Holding-period detail.** A cohort is sold at the open 63 trading days
+after it was bought, or at the open when the next cohort in the same third
+of the portfolio is bought, whichever comes first. Calendar months vary
+from 61 to 65 trading days, so a cohort can end up to 2 days early. That
+keeps the three thirds from overlapping. Days between cohorts earn the cash
+(BIL) return.
+
+**Data coverage.** The latest SEC quarterly file published is 2026 Q1, so
+filings run to 2026-03-31. The last formation month is therefore March
+2026, and its outcome completes about July 2026.
