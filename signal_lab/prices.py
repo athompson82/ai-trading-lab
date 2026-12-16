@@ -43,7 +43,8 @@ def _quiet_hours(now: datetime) -> bool:
     return 60 <= m < 210
 
 
-def run() -> None:
+def run(once: bool = False) -> None:
+    """once=True: fetch up to the hourly limit, then exit (for short-lived containers)."""
     PRICES.mkdir(parents=True, exist_ok=True)
     sent: list[float] = []
     for sym in wanted():
@@ -58,8 +59,14 @@ def run() -> None:
             return
         while _quiet_hours(datetime.now(timezone.utc)):
             time.sleep(300)
-        sent = [t for t in sent if time.time() - t < 3600]
+        # The hourly limit counts this process's requests and those already in the manifest (earlier runs).
+        recent = pd.to_datetime(log.fetched_utc, utc=True, errors="coerce").dropna()
+        recent = [t.timestamp() for t in recent if time.time() - t.timestamp() < 3600]
+        sent = sorted({*[t for t in sent if time.time() - t < 3600], *recent})
         if len(sent) >= PER_HOUR:
+            if once:
+                print(f"hourly limit reached ({len(sent)} in the last hour); stopping (--once)")
+                return
             time.sleep(3600 - (time.time() - sent[0]) + 5)
             sent = sent[1:]
         sent.append(time.time())
@@ -77,4 +84,5 @@ def run() -> None:
 
 
 if __name__ == "__main__":
-    run()
+    import sys
+    run(once="--once" in sys.argv)
