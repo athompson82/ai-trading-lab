@@ -4,3 +4,7 @@ __pycache__/
 .venv/
 .env
 site/
+signal_lab/data/raw/
+signal_lab/data/prices/
+signal_lab/.contact
+signal_lab/data/insider_trades.csv.gz
