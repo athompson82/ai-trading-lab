@@ -62,14 +62,12 @@ def run(once: bool = False) -> None:
         # The hourly limit counts this process's requests and those already in the manifest (earlier runs).
         recent = pd.to_datetime(log.fetched_utc, utc=True, errors="coerce").dropna()
         recent = [t.timestamp() for t in recent if time.time() - t.timestamp() < 3600]
-        sent = sorted({*[t for t in sent if time.time() - t < 3600], *recent})
+        sent = sorted(recent)          # one entry per logged request (the manifest includes this run's)
         if len(sent) >= PER_HOUR:
             if once and 3600 - (time.time() - sent[0]) > 300:
                 print(f"hourly limit reached ({len(sent)} in the last hour); stopping (--once)")
                 return
             time.sleep(3600 - (time.time() - sent[0]) + 5)
-            sent = sent[1:]
-        sent.append(time.time())
         try:
             df = labdata.fetch_tiingo(sym, START)
             df.to_csv(PRICES / f"{sym}.csv")
