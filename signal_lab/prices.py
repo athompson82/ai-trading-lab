@@ -64,7 +64,7 @@ def run(once: bool = False) -> None:
         recent = [t.timestamp() for t in recent if time.time() - t.timestamp() < 3600]
         sent = sorted({*[t for t in sent if time.time() - t < 3600], *recent})
         if len(sent) >= PER_HOUR:
-            if once:
+            if once and 3600 - (time.time() - sent[0]) > 300:
                 print(f"hourly limit reached ({len(sent)} in the last hour); stopping (--once)")
                 return
             time.sleep(3600 - (time.time() - sent[0]) + 5)
