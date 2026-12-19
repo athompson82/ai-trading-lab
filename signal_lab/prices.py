@@ -1,6 +1,7 @@
 """Fetch Tiingo prices for the Signal Lab universe without crowding out the main trial (amendment A1).
 
-- At most MONTH_CAP distinct symbols per calendar month (counted in prices_manifest.csv).
+- At most MONTH_CAP distinct symbols per calendar month (counted in prices_manifest.csv); re-fetching a
+  symbol already fetched this month is free.
 - At most PER_HOUR requests per hour, and none from 01:00 to 03:30 UTC (the main trial's daily run).
 - Idempotent: symbols already saved are skipped, so it can be restarted at any time.
 
@@ -53,8 +54,11 @@ def run(once: bool = False) -> None:
         log = _log()
         now = datetime.now(timezone.utc)
         month = now.strftime("%Y-%m")
-        used = log[log.fetched_utc.astype(str).str[:7] == month].symbol.nunique()
-        if used >= MONTH_CAP:
+        this_month = set(log.loc[log.fetched_utc.astype(str).str[:7] == month, "symbol"])
+        # Tiingo counts distinct symbols a month, so re-fetching one already fetched this month (e.g. after
+        # a lost disk) costs nothing against the cap.
+        if sym not in this_month and len(this_month) >= MONTH_CAP:
+            used = len(this_month)
             print(f"monthly cap reached ({used}); remaining symbols wait for next month")
             return
         while _quiet_hours(datetime.now(timezone.utc)):
@@ -70,17 +74,33 @@ def run(once: bool = False) -> None:
             time.sleep(3600 - (time.time() - sent[0]) + 5)
         try:
             df = labdata.fetch_tiingo(sym, START)
-            df.to_csv(PRICES / f"{sym}.csv")
+            df.to_csv(PRICES / f"{sym}.tmp")
+            (PRICES / f"{sym}.tmp").replace(PRICES / f"{sym}.csv")
             status, rows = "ok", len(df)
         except Exception as exc:  # recorded, not retried in this pass
             status, rows = f"error: {type(exc).__name__}: {exc}"[:200], 0
         row = pd.DataFrame([{"symbol": sym, "fetched_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                              "rows": rows, "status": status}])
-        pd.concat([log, row]).to_csv(LOG, index=False)
+        pd.concat([log, row]).to_csv(LOG.with_suffix(".tmp"), index=False)
+        LOG.with_suffix(".tmp").replace(LOG)   # atomic: a job stopped mid-write keeps the old file
         print(sym, status, rows, flush=True)
     print("all symbols fetched")
 
 
+def status() -> dict:
+    """What is left, and whether this month's cap blocks it (used by the GitHub Actions job)."""
+    log = _log()
+    month = datetime.now(timezone.utc).strftime("%Y-%m")
+    this_month = set(log.loc[log.fetched_utc.astype(str).str[:7] == month, "symbol"])
+    left = [s for s in wanted() if not (PRICES / f"{s}.csv").exists()]
+    can = [s for s in left if s in this_month or len(this_month) < MONTH_CAP]
+    return {"wanted": len(wanted()), "missing": len(left), "fetchable_this_month": len(can)}
+
+
 if __name__ == "__main__":
     import sys
-    run(once="--once" in sys.argv)
+    if "--status" in sys.argv:
+        st = status()
+        print(" ".join(f"{k}={v}" for k, v in st.items()))
+    else:
+        run(once="--once" in sys.argv)
