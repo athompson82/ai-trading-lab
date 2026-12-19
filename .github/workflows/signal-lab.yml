@@ -1,0 +1,98 @@
+name: signal-lab
+
+# Signal Lab phase 1 (insider buying, D-042/D-045): data download and the pre-registered test.
+# Works only on branch signal-lab/phase1; it never touches the main trial's ledger, state or schedule.
+# Downloaded data stays in this repository's Actions cache, not in git: Tiingo prices may not be
+# republished in a public repository, and the SEC contact is a secret.
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        description: "prices = download (continues itself until the month's cap); development = run the development test"
+        required: true
+        default: prices
+        type: choice
+        options: [prices, development]
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: signal-lab
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: signal-lab/phase1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt -r signal_lab/requirements.txt
+
+      - name: Restore Signal Lab data
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            signal_lab/data/prices
+            signal_lab/data/insider_trades.csv.gz
+          key: signal-lab-data-${{ github.run_id }}
+          restore-keys: signal-lab-data-
+
+      - name: SEC insider filings (downloaded once, then kept in the cache)
+        env:
+          SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
+        run: |
+          if [ ! -f signal_lab/data/insider_trades.csv.gz ]; then
+            if [ -z "$SEC_CONTACT" ]; then echo "::error::Add the repository secret SEC_CONTACT (the SEC asks for a contact email)"; exit 1; fi
+            python -m signal_lab.data download
+            python -m signal_lab.data build
+            rm -rf signal_lab/data/raw
+          fi
+
+      - name: Prices (25 an hour, never 01:00-03:30 UTC)
+        if: inputs.task == 'prices'
+        env:
+          TIINGO_API_KEY: ${{ secrets.TIINGO_API_KEY }}
+        run: timeout 320m python -m signal_lab.prices || true
+
+      - name: Development test (pre-registered; never the holdout)
+        if: inputs.task == 'development'
+        run: python -m signal_lab.backtest development
+
+      - name: Save Signal Lab data
+        if: always()
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            signal_lab/data/prices
+            signal_lab/data/insider_trades.csv.gz
+          key: signal-lab-data-${{ github.run_id }}
+
+      - name: Commit manifests and results to signal-lab/phase1
+        if: always()
+        run: |
+          git config user.name "signal-lab-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add signal_lab/data/prices_manifest.csv signal_lab/data/MANIFEST.csv
+          [ -d signal_lab/results ] && git add signal_lab/results
+          git diff --cached --quiet || git commit -m "Signal Lab: ${{ inputs.task }} run $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3 4; do git push && break; sleep $((i*10)); git pull --rebase; done
+
+      - name: Continue the download in a new run if this month allows more
+        if: inputs.task == 'prices'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          s=$(python -m signal_lab.prices --status); echo "$s"
+          n=$(echo "$s" | sed -E 's/.*fetchable_this_month=([0-9]+).*/\1/')
+          if [ "$n" -gt 0 ]; then
+            gh api -X POST repos/${{ github.repository }}/actions/workflows/signal-lab.yml/dispatches -f ref=main -f "inputs[task]=prices"
+          fi
