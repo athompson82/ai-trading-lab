@@ -1,5 +1,5 @@
 # Forward paper-trading report
-_Generated 2026-12-22 02:07 UTC from the ledger._
+_Generated 2026-12-22 07:37 UTC from the ledger._
 
 | arm | days | equity (USD) | return | vol (ann.) | Sharpe (ann.) | max drawdown |
 |---|---|---|---|---|---|---|
