@@ -101,8 +101,22 @@ def risk_overlay(cfg: SleeveConfig, closes: pd.DataFrame, proposed: dict[str, fl
 
 
 # --------------------------------------------------------------------------- 2. AI trader
-def ai_trader(cfg: SleeveConfig, closes: pd.DataFrame, holdings: dict[str, float], ledger, client=None):
-    """Returns (target weights or None, metadata)."""
+def waiting_order_note(waiting: dict[str, float] | None) -> str:
+    """D-046: tell the AI about its own order that has not filled yet, so 'keep' does not undo it."""
+    if not waiting:
+        return ""
+    parts = [f"{a} {w:.0%}" for a, w in sorted(waiting.items(), key=lambda kv: -kv[1]) if w and w > 0]
+    held = sum(w for w in waiting.values() if w and w > 0)
+    target = ", ".join(parts) if parts else "all cash"
+    return ("\n\nIMPORTANT: you already placed an order that has NOT filled yet. It fills at the next market open "
+            f"and will move the portfolio to: {target} ({1 - held:.0%} cash). The 'current weight' column above "
+            "does not include it. Your new target replaces it from the open after that: to keep the position you "
+            "already chose, repeat these weights; any different weights will trade again (and cost again).")
+
+
+def ai_trader(cfg: SleeveConfig, closes: pd.DataFrame, holdings: dict[str, float], ledger, client=None,
+              waiting: dict[str, float] | None = None):
+    """Returns (target weights or None, metadata). `waiting`: own order queued but not yet filled (D-046)."""
     c = cfg.costs
     system = ("You are an autonomous portfolio manager in a research experiment testing whether an AI that reads "
               "current news and market trends can beat simple rules and passive investing after costs. "
@@ -111,7 +125,8 @@ def ai_trader(cfg: SleeveConfig, closes: pd.DataFrame, holdings: dict[str, float
               f"Every trade costs about {c.per_side:.2%} of the amount traded each way, and weight changes under "
               f"{cfg.rebalance_band:.0%} are ignored, so avoid churning on noise. "
               "Your goal is the best risk-adjusted return over months, not today's move. " + DISCLAIMER)
-    prompt = (f"Universe: {', '.join(cfg.assets)}.\n\n{market_brief(closes, cfg, holdings)}\n\n"
+    prompt = (f"Universe: {', '.join(cfg.assets)}.\n\n{market_brief(closes, cfg, holdings)}"
+              f"{waiting_order_note(waiting)}\n\n"
               f"Search for the most important current news, research and macro developments for these assets "
               "(aim for 4-6 distinct searches and never repeat a query). Then choose target weights to hold from the next market open.")
     try:

@@ -192,7 +192,16 @@ def run_arm(arm: Arm, ledger: Ledger, start: str, ai_client=None, now: datetime 
                 _execute(pf_after, pending, opens.iloc[i].to_dict(), d, cfg,
                          ref_prices=last_close.iloc[i - 1].to_dict() if i else {})
             holdings = pf_after.weights(last_close.iloc[i].to_dict())
-            w, ai_meta = overlay_mod.ai_trader(cfg, closes.iloc[: i + 1], holdings, ledger, client=ai_client)
+            # D-046: orders still waiting in the queue (crypto AI orders wait an extra day) are shown to
+            # the AI; without this it saw stale holdings, "kept" them, and undid its own order each night.
+            waiting = None
+            if st["queue"]:
+                waiting = {k: float(v) for k, v in (st["queue"][-1][1] or {}).items()
+                           if v is not None and np.isfinite(v)}
+            w, ai_meta = overlay_mod.ai_trader(cfg, closes.iloc[: i + 1], holdings, ledger, client=ai_client,
+                                               waiting=waiting)
+            if ai_meta is not None and waiting is not None:
+                ai_meta["waiting_order_shown"] = {k: round(v, 6) for k, v in waiting.items()}
             if w is None:
                 decide = False            # AI unavailable: keep current positions, logged below
                 ledger.append("decision_skipped", {"arm": arm.name, "date": str(d.date()), "reason": ai_meta})

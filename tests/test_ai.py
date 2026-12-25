@@ -179,3 +179,39 @@ def test_crypto_ai_daily_decisions_still_fill(tmp_path, monkeypatch):
     assert fills, "crypto AI orders never filled"
     assert all(f["data"]["asset"] == "BTC-USD" for f in fills)
     assert lg.verify()[0]
+
+
+def test_crypto_ai_is_shown_its_waiting_order(tmp_path, monkeypatch):
+    """D-046: crypto AI orders wait an extra day; the next night's AI must be told about the waiting order,
+    otherwise it sees stale holdings, 'keeps' them and undoes its own order (the flip-flop of 17-24 Dec)."""
+    import lab.data as data_mod
+    monkeypatch.setattr(live, "LEDGER_DIR", tmp_path)
+    arm = next(a for a in live.arms() if a.name == "crypto_ai_trader")
+    lg = Ledger(tmp_path / "events.jsonl")
+    prompts = []
+
+    class Capturing(FakeClient):
+        def _create(self, **kw):
+            prompts.append(kw["messages"][0]["content"])
+            return super()._create(**kw)
+
+    fake = Capturing({"weights": {"BTC-USD": 0.13, "ETH-USD": 0.1}, "rationale": "r", "key_news": [],
+                      "confidence": "low"})
+    closes = research.load_prices(CRYPTO_SLEEVE)[1]
+    days = list(closes.index[-4:-1])
+    real_panel = data_mod.panel
+    for d in days:
+        monkeypatch.setattr(data_mod, "panel", lambda syms, field="close", _d=d: real_panel(syms, field).loc[:_d])
+        now = datetime.combine((d + pd.Timedelta(days=1)).date(), datetime.min.time(), timezone.utc).replace(hour=2)
+        live.run_arm(arm, lg, str(days[0].date()), ai_client=fake, now=now)
+    assert len(prompts) == 3
+    assert "already placed an order" not in prompts[0]               # first night: nothing waiting
+    assert "already placed an order" in prompts[1] and "BTC-USD 13%" in prompts[1] and "ETH-USD 10%" in prompts[1]
+    shown = [e["data"]["overlay_meta"].get("waiting_order_shown") for e in lg.events() if e["type"] == "decision"]
+    assert shown[0] is None and shown[1]["BTC-USD"] == pytest.approx(0.13)
+    assert lg.verify()[0]
+
+
+def test_etf_ai_prompt_unchanged_when_nothing_waits():
+    assert overlay.waiting_order_note(None) == "" and overlay.waiting_order_note({}) == ""
+    assert "all cash" in overlay.waiting_order_note({"BTC-USD": 0.0})
