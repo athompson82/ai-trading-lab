@@ -2,145 +2,154 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI Trading Lab</title>
 <meta name="description" content="Live dashboard for a pre-registered paper-trading experiment. Simulated money only.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;600&display=swap">
 <style>
-/* Layout: one centred column; summary first (headline, system cards), then comparison (chart, table, bars), then detail (holdings, feed, costs, records). */
-:root{color-scheme:light;
---bg:#f7f8f7;--surface:#ffffff;--surface-2:#f2f4f3;--line:#e4e8e6;--text:#16201d;--text-2:#46524e;--muted:#6f7a76;
---s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#c98500;--s1t:#e6f0fb;--s2t:#fdece4;--s3t:#e2f6ee;--s4t:#fbf1dc;
---good:#0f7b3e;--bad:#c0392b;--goodbg:#e2f4e8;--badbg:#fbe7e4;--warn:#9a6200;--warnbg:#fdf2dc;--grid:#eceeed;
---font:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif}
-@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){color-scheme:dark;
---bg:#0f1312;--surface:#171c1b;--surface-2:#1e2422;--line:#2a312f;--text:#eef1ef;--text-2:#c0c8c4;--muted:#8c9893;
---s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--s1t:#16253a;--s2t:#33201a;--s3t:#12291f;--s4t:#2e2410;
---good:#5fd38d;--bad:#ff8a7e;--goodbg:#15301f;--badbg:#3a1c19;--warn:#f0b45a;--warnbg:#33270f;--grid:#232a28}}
-:root[data-theme="dark"]{color-scheme:dark;
---bg:#0f1312;--surface:#171c1b;--surface-2:#1e2422;--line:#2a312f;--text:#eef1ef;--text-2:#c0c8c4;--muted:#8c9893;
---s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--s1t:#16253a;--s2t:#33201a;--s3t:#12291f;--s4t:#2e2410;
---good:#5fd38d;--bad:#ff8a7e;--goodbg:#15301f;--badbg:#3a1c19;--warn:#f0b45a;--warnbg:#33270f;--grid:#232a28}
+:root{color-scheme:dark;
+--bg:#0E1016;--surface:#171A23;--surface-2:#0F1219;--line:#262A36;--line-2:#3A4052;--text:#F2F3F7;--text-2:#C9CDD9;--muted:#A3A8B8;--dim:#8E94A6;
+--s1:#4DA3FF;--s2:#B39DFF;--s3:#FFB547;--s4:#F2F3F7;--s5:#8E94A6;--s1t:#16253A;--s2t:#221D38;--s3t:#2A1D12;--s4t:#232838;
+--good:#7BE3AE;--bad:#FF8A8A;--goodbg:#13251D;--badbg:#3A1C19;--warn:#FFC97A;--warnbg:#2A1D12;--grid:#232838;--live:#FF4F8B;
+--font:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;--head:"Space Grotesk",Inter,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 var(--font)}
-main{max-width:1180px;margin:0 auto;padding-block:28px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:22px}
-h1{margin:0;font-size:30px;font-weight:800;letter-spacing:-.01em}
-h2{margin:0;font-size:19px;font-weight:700}
-h3{margin:0;font-size:16px;font-weight:700}
-p{margin:0}
-.muted{color:var(--muted)}.small{font-size:13px}
-.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px}
-.eyebrow{font-size:12.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
-.pills{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 13px;font-size:13.5px;font-weight:600;color:var(--text-2);text-decoration:none}
-.pill .dot{width:8px;height:8px;border-radius:50%}
-.btn{background:var(--text);color:var(--bg);border-color:var(--text)}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0}
-.headline{display:flex;gap:14px;align-items:flex-start}
-.headline .lead{font-size:18px;line-height:1.5;font-weight:500}
-.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-@media (max-width:980px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:640px){.grid4,.grid2{grid-template-columns:minmax(0,1fr)}}
-.sys{display:flex;flex-direction:column;gap:10px;border-top:4px solid var(--c)}
-.sys .icon{width:44px;height:44px;border-radius:12px;background:var(--ct);color:var(--c);display:flex;align-items:center;justify-content:center;flex:none}
-.sys .what{font-size:13.5px;color:var(--text-2);line-height:1.45}
-.mrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-items:center;padding-top:8px;border-top:1px solid var(--line)}
-.mrow .lbl{font-size:12.5px;color:var(--muted);font-weight:600}
-.big{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
-.pos{color:var(--good)}.neg{color:var(--bad)}
-.chip{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700;background:var(--surface-2);color:var(--text-2);white-space:nowrap}
-.tabs{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--surface)}
-.tabs button{border:0;background:transparent;color:var(--text-2);font:inherit;font-weight:700;font-size:14px;padding:7px 16px;border-radius:999px;cursor:pointer}
-.tabs button[aria-selected="true"]{background:var(--text);color:var(--bg)}
-button:focus-visible,a:focus-visible,summary:focus-visible,th button:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
+main{max-width:1360px;margin:0 auto;padding:18px max(14px,env(safe-area-inset-left,0px)) 64px;display:flex;flex-direction:column;gap:16px}
+h1,h2,h3,p{margin:0}
+h2{font-size:19px;font-weight:700}h3{font-size:16px;font-weight:700}
 .sechead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+h2.lab,h3.lab{font-size:12.5px;letter-spacing:.08em;color:var(--muted);font-weight:600;text-transform:uppercase}
+h2.big2{font-size:19px;font-weight:700}
+.muted{color:var(--muted)}.small{font-size:13px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}
+.row{display:flex;flex-wrap:wrap;gap:14px}
+.topbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:12px 16px}
+.live{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;background:#2A1520;color:#FF8FB8;font-weight:700;font-size:12.5px;letter-spacing:.06em}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--live)}
+@media (prefers-reduced-motion:no-preference){.live i{animation:pulse 1.2s ease-in-out infinite alternate}}
+@keyframes pulse{from{opacity:.35}to{opacity:1}}
+.brand{font-family:var(--head);font-weight:700;font-size:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+.chip{display:inline-flex;align-items:center;gap:5px;border-radius:8px;padding:4px 10px;font-size:12.5px;font-weight:600;background:var(--surface-2);color:var(--text-2);white-space:nowrap;text-decoration:none}
+.ok{background:var(--goodbg);color:var(--good)}.no{background:var(--badbg);color:var(--bad)}.wn{background:var(--warnbg);color:var(--warn)}
+.askbtn{background:var(--text);color:var(--bg)}
+.lead{font-size:18px;line-height:1.5;font-weight:500}
+.meter{height:12px;border-radius:6px;background:var(--surface-2);overflow:hidden}.meter>div{height:100%;background:var(--s3)}
+.seg{display:inline-flex;padding:4px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.seg button{min-height:44px;padding:0 18px;border:0;border-radius:9px;font:inherit;font-weight:600;background:transparent;color:var(--text-2);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--text);color:var(--bg)}
+.sysbtn{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.sysbtn[aria-pressed="true"]{background:var(--s4t);border-color:var(--c)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
+.hero{display:flex;flex-wrap:wrap;gap:18px;align-items:center;padding:22px}
+.avatar{width:84px;height:84px;flex:none;border-radius:18px;background:var(--c);color:var(--bg);display:flex;align-items:center;justify-content:center;font-family:var(--head);font-weight:700;font-size:30px}
+.hname{font-family:var(--head);font-size:34px;font-weight:700;line-height:1.1}
+.nick{color:var(--c);font-weight:600;margin-top:2px}
+.flip{margin-top:10px;display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:var(--warnbg);border:1px solid #7A5226;color:var(--warn);font-size:13px;font-weight:600}
+.verdict{flex:0 1 360px;display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:14px;border:1px solid}
+.vword{font-family:var(--head);font-size:26px;font-weight:700}
+.pills3{display:flex;gap:4px;padding:3px;border-radius:999px;background:var(--bg)}
+.pills3 span{padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;color:var(--dim)}
+.tiles{flex:1 1 380px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{padding:12px 14px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px}
+.tile b{display:block;font-family:var(--mono);font-size:21px;font-weight:600}
+.tile span{font-size:12px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.pos{color:var(--good)}.neg{color:var(--bad)}
+.strip{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scrollbar-color:var(--line-2) var(--bg);scrollbar-width:thin}
+.mv{flex:0 0 220px;text-align:left;padding:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;gap:6px;color:var(--text);font:inherit;cursor:pointer}
+.mv[aria-pressed="true"]{background:var(--s4t);border-color:var(--s1)}
+.mv .t{display:flex;justify-content:space-between;width:100%;font-size:12px;color:var(--muted)}
+.mv .w{font-weight:600;font-size:14px}
+.detail{padding:16px 18px;background:var(--surface-2);border:1px solid #2E3446;border-radius:14px;display:flex;flex-wrap:wrap;gap:12px 24px}
+.ring{display:flex;gap:14px;align-items:center}
+.race{display:flex;flex-direction:column;gap:4px}
+.track{height:10px;border-radius:5px;background:var(--surface-2);position:relative}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--text-2)}
 .legend span{display:inline-flex;align-items:center;gap:6px}.legend i{width:16px;height:3px;border-radius:2px;display:inline-block}
 .chart{position:relative}.chart svg{display:block;width:100%;height:auto;overflow:visible}
-.tip{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 11px;font-size:13px;box-shadow:0 6px 18px rgba(0,0,0,.12);display:none;white-space:nowrap;z-index:3}
+.tip{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--line-2);border-radius:10px;padding:8px 11px;font-size:13px;display:none;white-space:nowrap;z-index:3}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:14px}
 th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
-th{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+th{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
 th button{all:unset;cursor:pointer}th button::after{content:" ↕";opacity:.4}
 td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px;vertical-align:middle}
 .bars{display:flex;flex-direction:column;gap:9px}
 .bar{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 56px;gap:10px;align-items:center;font-size:13.5px}
-.bar .track{position:relative;height:16px;background:var(--surface-2);border-radius:5px}
+.bar .track{height:16px}
 .bar .fill{position:absolute;top:0;bottom:0;left:0;border-radius:5px}
 .bar .mark{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--muted);opacity:.6}
 .bar .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
-.alloc{display:flex;height:14px;border-radius:5px;overflow:hidden;background:var(--surface-2);gap:2px}
 .feed{display:flex;flex-direction:column}
 .ev{display:grid;grid-template-columns:86px 28px minmax(0,1fr);gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.45}
-.ev:last-child{border-bottom:0}
-.ev .d{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+.ev:last-child{border-bottom:0}.ev .d{color:var(--muted);font-size:13px}
 .ev .k{width:26px;height:26px;border-radius:8px;display:flex;align-items:center;justify-content:center}
 details>summary{cursor:pointer;font-weight:700;list-style:none}details>summary::-webkit-details-marker{display:none}
 details>summary::before{content:"▸ ";color:var(--muted)}details[open]>summary::before{content:"▾ "}
 .verdicts{list-style:none;margin:10px 0 0;padding:0}.verdicts li{padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
-.ok{background:var(--goodbg);color:var(--good)}.no{background:var(--badbg);color:var(--bad)}.wn{background:var(--warnbg);color:var(--warn)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:640px){.grid2{grid-template-columns:minmax(0,1fr)}.hname{font-size:28px}.bar{grid-template-columns:minmax(0,120px) minmax(0,1fr) 50px}}
 #healthTable td,#costs th,#costs td,#cadTable td,#cadMap td{white-space:normal}#healthTable td.num{text-align:right}
-.empty{padding:36px 8px;text-align:center;color:var(--muted)}
-footer{font-size:13px;color:var(--muted)}footer a{color:var(--text-2)}
-@media (prefers-reduced-motion:no-preference){.card{transition:border-color .15s}}
+.empty{padding:28px 8px;text-align:center;color:var(--muted)}
+blockquote{margin:0;padding:14px 16px;border-radius:12px;background:var(--surface-2);font-size:16px;line-height:1.55;color:#E6E8EF}
+footer{font-size:13px;color:var(--muted)}footer a{color:#7DBBFF}
+a{color:#7DBBFF}
 </style></head><body><main>
 
-<header class="top">
-  <div>
-    <div class="eyebrow" id="eyebrow"></div>
-    <h1>AI Trading Lab</h1>
-    <p class="muted">Four ways of investing US$5,000 of pretend money, compared live. Simulated money only.</p>
-  </div>
-  <div class="pills">
-    <a class="pill" href="#health" id="healthPill"><span class="dot"></span><span></span></a>
-    <a class="pill btn" id="askLink" target="_blank" rel="noopener">Ask a question</a>
-  </div>
+<header class="card topbar">
+  <span class="live"><i></i>PAPER TRADING · LIVE</span>
+  <h1 class="brand">AI Trading Lab</h1>
+  <span class="muted" id="dayline"></span>
+  <div class="chips" id="chips"></div>
 </header>
 
-<section class="card headline" aria-label="Today in plain English">
-  <div class="sys" style="border:0;padding:0"><div class="icon" style="--c:var(--text-2);--ct:var(--surface-2)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 10h16M4 15h10M4 20h7"/></svg></div></div>
-  <div style="display:flex;flex-direction:column;gap:6px;min-width:0">
-    <span class="eyebrow">Today in plain English</span>
-    <p class="lead" id="headline"></p>
-    <p class="small muted" id="phaseDetail"></p>
+<section class="row" aria-label="Summary">
+  <div class="card" style="flex:3 1 420px;display:flex;flex-direction:column;gap:4px">
+    <h2 class="lab" id="tonightLab">Tonight in one line</h2>
+    <p class="lead" id="tonight"></p>
+  </div>
+  <div class="card" style="flex:1 1 260px;display:flex;flex-direction:column;gap:8px">
+    <div style="display:flex;justify-content:space-between"><h2 class="lab">Luck meter</h2><span class="lab" id="dayCount"></span></div>
+    <div class="meter" role="img" id="meter"><div id="meterFill"></div></div>
+    <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--dim)"><span>Mostly luck</span><span>Day 60 review</span><span>Final 14 Mar</span></div>
+    <p style="font-size:14px;color:var(--text-2)" id="meterNote"></p>
   </div>
 </section>
 
-<section aria-label="The four systems" class="grid4" id="systems"></section>
+<section class="row" style="align-items:center" aria-label="Choose a market and a system">
+  <div class="seg" role="group" aria-label="Market" id="mtabs"></div>
+  <div class="row" style="gap:8px" id="sysbtns"></div>
+</section>
 
-<section class="card" style="display:flex;flex-direction:column;gap:16px">
-  <div class="sechead">
-    <h2>Compare</h2>
-    <div class="tabs" role="tablist" id="mtabs"></div>
-  </div>
-  <div class="legend" id="legend"></div>
-  <div class="chart" id="chart"></div>
+<section class="card hero" id="hero" aria-live="polite"></section>
+
+<section style="display:flex;flex-direction:column;gap:8px" aria-label="Recent moves">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><h2 class="lab">Recent moves</h2><span class="small muted">newest first · both markets · tap a card for the details</span></div>
+  <div class="strip" id="strip"></div>
+  <div class="detail" id="mvDetail"></div>
+</section>
+
+<section class="row">
+  <div class="card" style="flex:1 1 300px;display:flex;flex-direction:column;gap:16px"><h2 class="lab">Scorecard</h2><div id="rings" style="display:flex;flex-direction:column;gap:16px"></div></div>
+  <div class="card" style="flex:1 1 320px;display:flex;flex-direction:column;gap:12px"><h2 class="lab">The race · scored since 14 Dec</h2><div id="race" style="display:flex;flex-direction:column;gap:12px"></div></div>
+  <div class="card" style="flex:1.4 1 420px;display:flex;flex-direction:column;gap:10px"><h2 class="lab">Scored return, day by day</h2><div class="chart" id="chart"></div><div class="legend" id="legend"></div></div>
+</section>
+
+<section class="row">
+  <div class="card" style="flex:1 1 420px;display:flex;flex-direction:column;gap:10px"><h2 class="lab">What it holds now</h2><div class="scroll" id="holds"></div></div>
+  <div class="card" style="flex:1 1 380px;display:flex;flex-direction:column;gap:12px"><h2 class="lab">In its own words · latest decision</h2><blockquote id="quote"></blockquote><p class="small muted" id="quoteNote"></p></div>
+</section>
+
+<section class="card" id="signal" style="display:none"></section>
+
+<section class="card" style="display:flex;flex-direction:column;gap:14px">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:baseline"><h2 class="big2">All the numbers</h2><span class="small muted" id="numbersFor"></span></div>
   <div class="scroll"><table id="table"></table></div>
-  <p class="small muted">Click a column heading to sort. Volatility = how bumpy the ride is (yearly). Sharpe = return per unit of risk; anything above 2 over a few weeks is almost certainly luck.</p>
-</section>
-
-<section class="grid2">
-  <div class="card" style="display:flex;flex-direction:column;gap:12px">
-    <h2>Better than luck?</h2>
-    <p class="small muted">Share of 1,000 random-guessing portfolios each one beat. 50% is what luck alone gives; skill would look like 95% or more, sustained.</p>
-    <div class="bars" id="luckBars"></div>
+  <p class="small muted">Tap a column heading to sort. Volatility = how bumpy the ride is (yearly). Sharpe = return per unit of risk; anything above 2 over a few weeks is almost certainly luck.</p>
+  <div class="grid2">
+    <div style="display:flex;flex-direction:column;gap:12px"><h3>Better than luck?</h3><p class="small muted">Share of 1,000 random-guessing portfolios each one beat. 50% is what luck alone gives; skill would look like 95% or more, sustained.</p><div class="bars" id="luckBars"></div></div>
+    <div style="display:flex;flex-direction:column;gap:12px"><h3>Worst drop so far</h3><p class="small muted">Biggest fall from a high point. A 50% loss needs a 100% gain to recover.</p><div class="bars" id="ddBars"></div></div>
   </div>
-  <div class="card" style="display:flex;flex-direction:column;gap:12px">
-    <h2>Worst drop so far</h2>
-    <p class="small muted">Biggest fall from a high point. Smaller is better: a 50% loss needs a 100% gain to recover.</p>
-    <div class="bars" id="ddBars"></div>
-  </div>
-</section>
-
-<section class="card" style="display:flex;flex-direction:column;gap:12px">
-  <h2>What each one holds now</h2>
-  <p class="small muted">Coloured = invested, grey = cash. The largest holdings are listed beside each bar.</p>
-  <div class="bars" id="holdings"></div>
-</section>
-
-<section class="card" style="display:flex;flex-direction:column;gap:6px">
-  <div class="sechead"><h2>What happened</h2><span class="small muted">Latest first · decisions, AI reasoning and risk actions</span></div>
-  <div class="feed" id="feed"></div>
+  <details><summary>Full decision log</summary><div class="feed" id="feed" style="margin-top:8px"></div></details>
 </section>
 
 <section class="grid2">
@@ -181,6 +190,9 @@ const esc=(s)=>String(s??"").replace(/[&<>"']/g,(c)=>({"&":"&amp;","<":"&lt;",">
 const css=(v)=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const pct=(v,d=1)=>v==null||isNaN(v)?"—":(v>0?"+":"")+(v*100).toFixed(d)+"%";
 const usd=(v)=>v==null?"—":"$"+Number(v).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+const usd0=(v)=>"$"+Math.round(v).toLocaleString();
+const sgn$=(v)=>v==null?"—":(Math.round(v)>0?"+":Math.round(v)<0?"−":"±")+"$"+Math.abs(Math.round(v)).toLocaleString();
+const pp=(v)=>v==null?"—":(v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(2)+"%";
 const cls=(v)=>v==null?"":v>0?"pos":v<0?"neg":"";
 const SYS=Object.fromEntries(DATA.systems.map(s=>[s.key,s]));
 const ICONS={
@@ -190,81 +202,140 @@ const ICONS={
  hold:'<path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9"/>'};
 const icon=(k,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]||""}</svg>`;
 const P=DATA.portfolios;
-let market="crypto";
+let market="crypto", sys="ai", mvSel=0;
+const KEYS=["trend","guard","ai","hold","hold2"];
+const armKey=(m,k)=>DATA.markets[m].arms[k];
 const armsOf=(m)=>Object.values(DATA.markets[m].arms).map(a=>P[a]).filter(Boolean);
-const colorOf=(p)=>`var(--${SYS[p.system].color})`;
+const colorOf=(p)=>p.secondary?"var(--s5)":`var(--${SYS[p.system].color})`;
+const keyColor=(k)=>k==="hold2"?"var(--s5)":`var(--${SYS[k==="hold2"?"hold":k].color})`;
+const last=(p)=>p&&p.scored!=null?p.scored*100:null;
 
 // ---------- header
-const h=DATA.health, ok=h.ledger_ok&&(h.expected===0||h.completed/h.expected>=0.99)&&h.errors===0;
-$("eyebrow").textContent=DATA.phase+(DATA.start?" · started "+DATA.start:"");
-$("headline").textContent=DATA.headline;
-$("phaseDetail").textContent=DATA.phase_detail;
-const hp=$("healthPill"); hp.querySelector(".dot").style.background=ok?"var(--good)":"var(--warn)";
-hp.querySelector("span:last-child").textContent=ok?"System healthy":"Needs attention";
-$("askLink").href=DATA.links.ask;
+const h=DATA.health, healthy=h.ledger_ok&&(h.expected===0||h.completed/h.expected>=0.99)&&h.errors===0;
+$("dayline").innerHTML=DATA.day>0?`Day <b style="color:var(--text)">${DATA.day}</b> of 90 · decisions nightly about 01:17 UTC`:esc(DATA.phase);
+$("chips").innerHTML=`<a class="chip ${healthy?"ok":"wn"}" href="#health">${healthy?"✓":"!"} ${h.completed}/${h.expected} nightly runs</a>`+
+  `<span class="chip ${h.ledger_ok?"ok":"no"}">${h.ledger_ok?"✓ Ledger verified":"Ledger check FAILED"}</span>`+
+  `<span class="chip">AI spend $${h.ai_month.toFixed(0)} / $${h.ai_cap}</span>`+
+  `<a class="chip askbtn" href="${esc(DATA.links.ask)}" target="_blank" rel="noopener">Ask a question</a>`;
+$("tonight").textContent=DATA.tonight;
+const lastDay=(DATA.moves[0]||{}).date; if(lastDay) $("tonightLab").textContent="Tonight in one line · latest "+lastDay;
+$("dayCount").textContent=`${DATA.day} / 90 days`;
+$("meterFill").style.width=(DATA.day/90*100).toFixed(1)+"%";
+$("meter").setAttribute("aria-label",`Day ${DATA.day} of 90 of the scored test`);
+$("meterNote").textContent=DATA.day<30?"Too early to judge. Results this early are mostly noise.":DATA.day<60?"Patterns are starting to mean something, but luck still plays a big part.":DATA.day<90?"Past the day-60 review: differences are getting more meaningful.":"Scored window complete: see the final evaluation.";
 $("repoLink").href=DATA.links.repo;$("repoLink").textContent=DATA.links.repo.replace("https://","");
 $("generated").textContent="Updated "+DATA.generated+" UTC";
 
-// ---------- system cards
-function spark(series,color){
-  if(!series||series.length<2) return '<span class="small muted">No data yet</span>';
-  const v=series.map(x=>x[1]),lo=Math.min(...v,5000),hi=Math.max(...v,5000),W=120,H=30;
-  const y=(t)=>H-2-(H-4)*((t-lo)/((hi-lo)||1)),x=(i)=>i*(W/(v.length-1));
-  return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true"><line x1="0" x2="${W}" y1="${y(5000)}" y2="${y(5000)}" stroke="${css('--grid')}" stroke-dasharray="2 3"/><path d="${v.map((t,i)=>(i?"L":"M")+x(i).toFixed(1)+" "+y(t).toFixed(1)).join(" ")}" fill="none" stroke="${color}" stroke-width="2"/></svg>`;
-}
-function renderSystems(){
-  $("systems").innerHTML=DATA.systems.map(s=>{
-    const rows=["etf","crypto"].map(m=>{
-      const arms=armsOf(m).filter(p=>p.system===s.key);
-      return arms.map(p=>`<div class="mrow"><span class="lbl">${esc(DATA.markets[m].title)}${s.key==="hold"?" · "+esc(p.name.replace("Buy & Hold: ","")):""}</span><span class="chip" title="Beat this share of 1,000 random portfolios">${p.luck==null?"luck: n/a":"beat "+Math.round(p.luck)+"%"}</span>
-        <span class="big ${cls(p.ret)}">${pct(p.ret)}</span><span>${spark(p.series,css("--"+s.color))}</span></div>`).join("");
-    }).join("");
-    return `<article class="card sys" style="--c:var(--${s.color});--ct:var(--${s.color}t)">
-      <div style="display:flex;gap:12px;align-items:center"><div class="icon">${icon(s.key)}</div><h3>${esc(s.name)}</h3></div>
-      <p class="what">${esc(s.what)}</p>${rows}</article>`;
-  }).join("");
-}
-
-// ---------- tabs
-function renderTabs(){
-  $("mtabs").innerHTML=Object.entries(DATA.markets).map(([k,m])=>`<button role="tab" aria-selected="${k===market}" data-m="${k}">${esc(m.title)}</button>`).join("");
+// ---------- pickers
+function renderPickers(){
+  $("mtabs").innerHTML=Object.entries(DATA.markets).map(([k,m])=>`<button aria-pressed="${k===market}" data-m="${k}">${esc(m.title)}</button>`).join("");
   $("mtabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{market=b.dataset.m;renderMarket();});
+  $("sysbtns").innerHTML=KEYS.map(k=>{const p=P[armKey(market,k)];if(!p)return"";return `<button class="sysbtn" style="--c:${keyColor(k)}" aria-pressed="${k===sys}" data-k="${k}"><span class="dot"></span>${esc(p.name)}</button>`;}).join("");
+  $("sysbtns").querySelectorAll("button").forEach(b=>b.onclick=()=>{sys=b.dataset.k;renderMarket();});
 }
 
-// ---------- chart
-function chartSeries(){
-  const s=armsOf(market).map(p=>({id:p.id,name:p.name,color:css("--"+SYS[p.system].color),dash:p.secondary?"6 4":"",points:p.series||[]}));
-  const sh=DATA.shadow[(market==="etf"?"etf":"crypto")+"_ai_trader"];
-  if(sh&&sh.length>1) s.push({id:"pure",name:"News-Driven AI, its own picks without the safety brake",color:css("--s3"),dash:"2 3",points:sh});
-  return s;
+// ---------- hero
+function renderHero(){
+  const p=P[armKey(market,sys)], hold=P[armKey(market,"hold")];
+  if(!p){$("hero").innerHTML='<div class="empty">No data yet.</div>';return;}
+  const isB=p.system==="hold", gap=(last(p)!=null&&last(hold)!=null)?last(p)-last(hold):null;
+  const v=isB?"BENCHMARK":gap==null?"WAITING":gap>0.5?"AHEAD":gap<-0.5?"BEHIND":"EVEN";
+  const pal={AHEAD:["var(--goodbg)","#2F6B4C","var(--good)"],BEHIND:["var(--warnbg)","#7A5226","var(--s3)"]}[v]||["var(--s4t)","var(--line-2)","var(--text)"];
+  const why=isB?"This is the yardstick. A system has to beat it after costs to be worth running.":gap==null?"Scoring has not started yet.":`${gap>=0?"Leads":"Trails"} ${esc(hold.name.replace("Buy & Hold: ",""))} by ${Math.abs(gap).toFixed(2)} points. Day ${DATA.day} of 90: ${DATA.day<30?"still mostly luck.":"keep watching."}`;
+  const what=(SYS[p.system]||{}).what||"";
+  const ini={trend:"TF",guard:"NG",ai:"AI",hold:"BH"}[p.system];
+  const mdd=p.mdd==null?"—":(p.mdd===0?"0%":"−"+Math.abs(p.mdd*100).toFixed(1)+"%");
+  $("hero").style.setProperty("--c",colorOf(p));
+  $("hero").innerHTML=`<div style="flex:1 1 360px;display:flex;gap:18px;align-items:center;min-width:0"><div class="avatar">${ini}</div><div style="min-width:0">
+    <div class="lab small" style="letter-spacing:.06em;font-weight:600;color:var(--muted)">${esc(DATA.markets[market].title.toUpperCase())} · $5,000 PAPER</div>
+    <h2 class="hname">${esc(p.name)}</h2><div class="nick">“${esc(p.nick)}”</div>
+    <p class="muted" style="margin-top:4px">${esc(what)}</p>
+    ${p.flip?`<div class="flip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 4 3 8l4 4"/><path d="M3 8h13a5 5 0 0 1 0 10h-2"/></svg>${esc(p.flip.text)}</div>`:""}</div></div>
+    <div class="verdict" style="background:${pal[0]};border-color:${pal[1]}"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><div class="vword" style="color:${pal[2]}">${v}</div>
+    <div class="pills3" aria-hidden="true">${["Behind","Even","Ahead"].map(l=>`<span style="${l.toUpperCase()===v?`background:${pal[2]};color:var(--bg)`:""}">${l}</span>`).join("")}</div></div>
+    <p style="font-size:14px;color:var(--text-2)">${why}</p></div>
+    <div class="tiles"><div class="tile"><b class="${cls(p.scored_usd)}">${sgn$(p.scored_usd)} <small style="font-size:14px">${pp(last(p))}</small></b><span>Made since 14 Dec (scored)</span></div>
+    <div class="tile"><b>${usd0(p.value??5000)}</b><span>Worth now (started $5,000)</span></div>
+    <div class="tile"><b>${p.trades} · ${usd0(p.costs||0)}</b><span>Trades · costs paid</span></div>
+    <div class="tile"><b>${mdd}</b><span>Biggest drop from a high</span></div></div>`;
 }
-function renderChart(){
-  const S=chartSeries(), host=$("chart");
-  $("legend").innerHTML=S.map(s=>`<span><i style="background:${s.dash?`repeating-linear-gradient(90deg,${s.color} 0 4px,transparent 4px 7px)`:s.color}"></i>${esc(s.name)}</span>`).join("");
-  const all=S.flatMap(s=>s.points);
-  if(all.length<2){host.innerHTML='<div class="empty">The chart fills in after the first nightly runs.</div>';return;}
-  const W=1060,H=300,L=64,R=150,T=12,B=28;
-  const dates=[...new Set(all.map(p=>p[0]))].sort(), x0=Date.parse(dates[0]), x1=Date.parse(dates[dates.length-1]);
-  let lo=Math.min(5000,...all.map(p=>p[1])), hi=Math.max(5000,...all.map(p=>p[1])); const pad=(hi-lo)*0.08||40; lo-=pad; hi+=pad;
-  const X=(t)=>L+(W-L-R)*((Date.parse(t)-x0)/((x1-x0)||1)), Y=(v)=>T+(H-T-B)*(1-(v-lo)/(hi-lo));
-  let g="";
-  for(let i=0;i<=4;i++){const v=lo+(hi-lo)*i/4,y=Y(v);g+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="${css('--grid')}"/><text x="${L-8}" y="${y+4}" text-anchor="end" font-size="11" fill="${css('--muted')}">$${Math.round(v).toLocaleString()}</text>`;}
-  const ticks=dates.length>=5?[dates[0],dates[Math.floor(dates.length/2)],dates[dates.length-1]]:[dates[0],dates[dates.length-1]];
-  [...new Set(ticks)].forEach((t,i,a)=>g+=`<text x="${X(t)}" y="${H-8}" font-size="11" text-anchor="${i===0?"start":i===a.length-1?"end":"middle"}" fill="${css('--muted')}">${t}</text>`);
-  g+=`<line x1="${L}" x2="${W-R}" y1="${Y(5000)}" y2="${Y(5000)}" stroke="${css('--muted')}" stroke-dasharray="2 4" opacity="0.7"/>`;
-  // direct end labels, nudged apart
-  const ends=S.filter(s=>s.points.length).map(s=>({s,y:Y(s.points[s.points.length-1][1]),v:s.points[s.points.length-1][1]})).sort((a,b)=>a.y-b.y);
-  for(let i=1;i<ends.length;i++) if(ends[i].y-ends[i-1].y<14) ends[i].y=ends[i-1].y+14;
-  const lines=S.map(s=>s.points.length>1?`<path d="${s.points.map((p,i)=>(i?"L":"M")+X(p[0]).toFixed(1)+" "+Y(p[1]).toFixed(1)).join(" ")}" fill="none" stroke="${s.color}" stroke-width="${s.id==="pure"?1.6:2.2}" stroke-linejoin="round" stroke-linecap="round" ${s.dash?`stroke-dasharray="${s.dash}"`:""}/>`:"").join("");
-  const labels=ends.map(e=>`<text x="${W-R+8}" y="${e.y+4}" font-size="11.5" font-weight="700" fill="${css('--text-2')}">${esc((e.s.name.split(",")[0]).replace("Buy & Hold: ","").slice(0,22))} ${((e.v/5000-1)*100).toFixed(1)}%</text>`).join("");
-  host.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Portfolio values over time">${g}${lines}${labels}<line class="xh" y1="${T}" y2="${H-B}" stroke="${css('--muted')}" visibility="hidden"/><rect x="${L}" y="${T}" width="${W-L-R}" height="${H-T-B}" fill="transparent"/></svg><div class="tip"></div>`;
+
+// ---------- recent moves
+function renderMoves(){
+  const M=DATA.moves;
+  if(!M.length){$("strip").innerHTML='<div class="empty">No trades yet.</div>';$("mvDetail").style.display="none";return;}
+  mvSel=Math.min(mvSel,M.length-1);
+  $("strip").innerHTML=M.map((m,i)=>`<button class="mv" aria-pressed="${i===mvSel}" data-i="${i}"><span class="t"><span>${esc(m.date.slice(5))}</span><span style="color:${m.market==="etf"?"#7DBBFF":"var(--s3)"};font-weight:600">${m.market==="etf"?"ETF":"CRYPTO"}</span></span>
+    <span class="w">${esc(m.what)}</span><span class="t"><span>${esc(m.who)}</span><span style="color:var(--warn);font-weight:600">${esc(m.flag)}</span></span></button>`).join("");
+  $("strip").querySelectorAll(".mv").forEach(b=>b.onclick=()=>{mvSel=+b.dataset.i;renderMoves();});
+  const m=M[mvSel];
+  $("mvDetail").innerHTML=`<div style="flex:2 1 380px;display:flex;flex-direction:column;gap:6px"><h3 class="lab" style="font-size:12px">${esc(m.head)}</h3><p style="font-size:16px;line-height:1.55;color:#E6E8EF">${esc(m.quote)}</p></div>
+    <div style="flex:1 1 220px;display:flex;flex-direction:column;gap:6px;font-size:14px"><h3 class="lab" style="font-size:12px">The trade</h3><p>${esc(m.fill)}</p><p class="muted">${esc(m.fee)}</p></div>`;
+}
+
+// ---------- scorecard, race, chart
+function ring(n,frac,color,title,note){const d=(Math.max(0,Math.min(1,frac))*163.4).toFixed(1);
+  return `<div class="ring"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="none" stroke="${css('--line')}" stroke-width="7"/><circle cx="32" cy="32" r="26" fill="none" stroke="${color}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${d} 999" transform="rotate(-90 32 32)"/><text x="32" y="37" text-anchor="middle" fill="${css('--text')}" font-family="JetBrains Mono, monospace" font-size="14" font-weight="600">${n}</text></svg><div><div style="font-weight:600">${title}</div><div class="small muted">${note}</div></div></div>`;}
+function renderScore(){
+  const p=P[armKey(market,sys)]; if(!p) return;
+  const inv=Math.round((1-(p.cash??1))*100), dd=Math.abs((p.mdd||0)*100);
+  $("rings").innerHTML=(p.luck==null?ring("—",0,css('--dim'),"Better than luck?","Appears after a few trading days"):ring(Math.round(p.luck)+"%",p.luck/100,p.luck>=50?css('--good'):css('--s3'),"Better than luck?",`Beats ${Math.round(p.luck)}% of 1,000 random portfolios`))+
+    ring(inv+"%",inv/100,css('--s1'),"Money at work",inv===0?"All in cash: waiting for an uptrend":`${100-inv}% sitting in cash`)+
+    ring(dd.toFixed(0)+"%",Math.min(dd,30)/30,dd>10?css('--bad'):css('--good'),"Worst dip","Biggest fall from a high point so far");
+  const arms=KEYS.map(k=>({k,p:P[armKey(market,k)]})).filter(o=>o.p&&last(o.p)!=null);
+  const vals=arms.map(o=>last(o.p)), lo=Math.min(0,...vals), hi=Math.max(0,...vals), span=(hi-lo)||1, pos=(x)=>((x-lo)/span*100).toFixed(1)+"%";
+  $("race").innerHTML=arms.length?arms.sort((a,b)=>last(b.p)-last(a.p)).map((o,i)=>{const v=last(o.p),l=Math.min(v,0),r=Math.max(v,0);
+    return `<div class="race"><div style="display:flex;justify-content:space-between;font-size:14px;gap:8px"><span style="display:flex;align-items:center;gap:8px;font-weight:${o.k===sys?700:400}"><span class="dot" style="--c:${keyColor(o.k)}"></span><span class="muted" style="width:12px">${i+1}</span>${esc(o.p.name)}</span><span style="font-family:var(--mono);white-space:nowrap" class="${cls(v)}">${sgn$(o.p.scored_usd)} <span class="muted" style="font-size:12px">${pp(v)}</span></span></div>
+    <div class="track"><div style="position:absolute;left:${pos(l)};width:${Math.max((r-l)/span*100,0.8).toFixed(1)}%;top:0;bottom:0;border-radius:5px;background:${keyColor(o.k)}"></div><div style="position:absolute;left:${pos(0)};top:-3px;bottom:-3px;width:2px;background:var(--dim)"></div></div>
+    <div class="small muted">Now worth ${usd0(o.p.value)}</div></div>`;}).join(""):'<div class="empty">Starts on 14 Dec.</div>';
+  renderChart(arms);
+}
+function renderChart(arms){
+  const S=KEYS.map(k=>({k,p:P[armKey(market,k)]})).filter(o=>o.p&&(o.p.scored_series||[]).length>1);
+  const host=$("chart");
+  $("legend").innerHTML=S.map(o=>`<span><i style="background:${o.k==="hold2"?`repeating-linear-gradient(90deg,${css('--s5')} 0 4px,transparent 4px 7px)`:keyColor(o.k)}"></i>${esc(o.p.name)}${o.k==="guard"&&o.p.scored===P[armKey(market,"trend")].scored?" (same as Trend so far)":""}</span>`).join("");
+  if(!S.length){host.innerHTML='<div class="empty">The chart fills in after the first scored days.</div>';return;}
+  const W=600,H=250,L=48,T=10,B=24, dates=[...new Set(S.flatMap(o=>o.p.scored_series.map(x=>x[0])))].sort();
+  const all=S.flatMap(o=>o.p.scored_series.map(x=>x[1])), lo=Math.min(0,...all), hi=Math.max(0,...all), sp=(hi-lo)||1;
+  const X=(d)=>L+(W-L-6)*(dates.indexOf(d)/Math.max(1,dates.length-1)), Y=(v)=>T+(H-T-B)*(hi-v)/sp;
+  const col=(k)=>k==="hold2"?css('--s5'):css('--'+SYS[k==="hold2"?"hold":k].color);
+  let g=`<line x1="${L}" x2="${W}" y1="${Y(0)}" y2="${Y(0)}" stroke="${css('--dim')}" stroke-dasharray="4 4"/>`+
+    [[hi,"+"],[0,""],[lo,""]].map(([v])=>`<text x="${L-6}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="${css('--muted')}">${v>0?"+":""}${v.toFixed(1)}%</text>`).join("")+
+    `<text x="${L}" y="${H-4}" font-size="12" fill="${css('--muted')}">${dates[0].slice(5)}</text><text x="${W}" y="${H-4}" font-size="12" text-anchor="end" fill="${css('--muted')}">${dates[dates.length-1].slice(5)}</text>`;
+  const lines=S.map(o=>`<path d="${o.p.scored_series.map((x,i)=>(i?"L":"M")+X(x[0]).toFixed(1)+" "+Y(x[1]).toFixed(1)).join(" ")}" fill="none" stroke="${col(o.k)}" stroke-width="${o.k===sys?3.5:1.8}" ${o.k==="hold2"?'stroke-dasharray="6 5"':o.k==="guard"?'stroke-dasharray="2 6"':""} stroke-linejoin="round" stroke-linecap="round"/>`).join("");
+  host.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Scored return since 14 December, ${esc(DATA.markets[market].title)}">${g}${lines}<line class="xh" y1="${T}" y2="${H-B}" stroke="${css('--muted')}" visibility="hidden"/><rect x="${L}" y="${T}" width="${W-L}" height="${H-T-B}" fill="transparent"/></svg><div class="tip"></div>`;
   const svg=host.querySelector("svg"),tip=host.querySelector(".tip"),xh=host.querySelector(".xh");
   svg.addEventListener("pointermove",(e)=>{const r=svg.getBoundingClientRect(),px=(e.clientX-r.left)*W/r.width;
     let best=dates[0],bd=1e9;for(const t of dates){const d=Math.abs(X(t)-px);if(d<bd){bd=d;best=t;}}
     xh.setAttribute("x1",X(best));xh.setAttribute("x2",X(best));xh.setAttribute("visibility","visible");
-    tip.innerHTML=`<strong>${esc(best)}</strong><br>`+S.map(s=>{const p=s.points.find(q=>q[0]===best);return p?`<span style="color:${s.color}">■</span> ${esc(s.name.split(",")[0])}: ${usd(p[1])} (${pct(p[1]/5000-1)})`:"";}).filter(Boolean).join("<br>");
+    tip.innerHTML=`<strong>${esc(best)}</strong><br>`+S.map(o=>{const q=o.p.scored_series.find(x=>x[0]===best);return q?`<span style="color:${col(o.k)}">■</span> ${esc(o.p.name)}: ${pp(q[1])}`:"";}).filter(Boolean).join("<br>");
     tip.style.display="block";const tx=X(best)*r.width/W;tip.style.left=Math.max(0,Math.min(tx+12,r.width-tip.offsetWidth))+"px";tip.style.top="6px";});
   svg.addEventListener("pointerleave",()=>{tip.style.display="none";xh.setAttribute("visibility","hidden");});
+}
+
+// ---------- holdings and quote
+function renderHolds(){
+  const p=P[armKey(market,sys)]; if(!p) return;
+  const hs=Object.entries(p.holdings||{}).sort((a,b)=>b[1]-a[1]);
+  const rows=hs.map(([a,w])=>[a,DATA.asset_names[a]||a,w]); if((p.cash??0)>0.005) rows.push(["Cash","Waiting in cash (earns T-bill interest)",p.cash]);
+  $("holds").innerHTML=`<table><thead><tr><th style="width:22%">Ticker</th><th style="width:38%">What it is</th><th style="width:40%">Share of portfolio</th></tr></thead><tbody>${rows.map(([a,n,w])=>`<tr><th scope="row" style="font-family:var(--mono);color:var(--text);font-size:14px;text-transform:none;letter-spacing:0">${esc(a.replace("-USD",""))}</th><td style="color:var(--text-2);white-space:normal">${esc(n)}</td><td><div style="display:flex;align-items:center;gap:10px"><div class="track" style="flex:1;height:8px"><div style="height:8px;border-radius:4px;width:${(w*100).toFixed(1)}%;background:${a==="Cash"?"var(--dim)":colorOf(p)}"></div></div><span style="font-family:var(--mono);width:44px;text-align:right">${Math.round(w*100)}%</span></div></td></tr>`).join("")}</tbody></table>`;
+  let q=null,note="";
+  if(p.system==="ai"||p.system==="guard"){
+    const f=DATA.feed.slice().reverse().find(i=>i.market===market&&i.system===p.system&&i.kind==="decision"&&i.text.includes("Reason:"));
+    if(f){q=f.text.slice(f.text.indexOf("Reason:")+8);note=`${p.name} · ${f.date} · more in the full decision log below`;}
+  }
+  $("quote").textContent=q||((SYS[p.system]||{}).what||"");
+  $("quoteNote").textContent=q?note:"Rule-based or buy-and-hold: no reasoning to quote. Pick News-Driven AI to read its notes.";
+  $("numbersFor").textContent=DATA.markets[market].title;
+}
+
+// ---------- signal lab
+function renderSignal(){
+  const s=DATA.signal_lab; if(!s){return;}
+  const el=$("signal"); el.style.display="flex"; el.style.cssText+="flex-wrap:wrap;gap:14px 28px;align-items:center";
+  el.innerHTML=`<div style="flex:1 1 260px"><h2 class="lab">Signal Lab · insider buying test</h2><p style="font-family:var(--head);font-size:21px;font-weight:700;margin-top:2px">Does following insiders beat chance?</p><p class="small muted">A separate historical test, 2009–2023. It doesn't affect the main trial. <a href="${esc(s.link)}" target="_blank" rel="noopener">Plan and code</a></p></div>
+   <div style="flex:1 1 220px;display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;font-size:13px"><span>Price histories</span><span style="font-family:var(--mono)">${s.have} / ${s.wanted}</span></div><div class="meter" style="height:10px"><div style="width:${Math.min(100,s.have/s.wanted*100).toFixed(1)}%;background:var(--s1)"></div></div><div class="small" style="color:var(--good)">✓ SEC insider filings downloaded</div></div>
+   <div style="flex:0 1 240px;padding:12px 14px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line)"><div class="small muted">${s.result?"RESULT":"NEXT"}</div><div style="font-weight:600">${esc(s.result||(s.have<s.wanted?"Last "+(s.wanted-s.have)+" download in early January, then the test runs":"The test runs next"))}</div></div>`;
 }
 
 // ---------- table
@@ -292,16 +363,6 @@ function renderBars(){
   const worst=Math.min(-0.05,...arms.map(p=>p.mdd??0));
   $("ddBars").innerHTML=arms.some(p=>p.mdd!=null)?arms.map(p=>`<div class="bar"><span>${esc(p.name)}</span><div class="track"><div class="fill" style="width:${p.mdd==null?0:(p.mdd/worst*100)}%;background:${colorOf(p)}"></div></div><span class="v">${p.mdd==null?"—":pct(p.mdd)}</span></div>`).join("")
     :'<div class="empty">Appears after the first trading days.</div>';
-}
-
-// ---------- holdings
-function renderHoldings(){
-  $("holdings").innerHTML=armsOf(market).map(p=>{
-    const hs=Object.entries(p.holdings||{}).sort((a,b)=>b[1]-a[1]);
-    const segs=hs.map(([a,w])=>`<div title="${esc(a)} ${Math.round(w*100)}%" style="width:${w*100}%;background:${colorOf(p)};opacity:${0.55+0.45*(w/Math.max(...hs.map(h=>h[1])))}"></div>`).join("");
-    const list=hs.slice(0,4).map(([a,w])=>`${esc(a)} ${Math.round(w*100)}%`).join(", ")+(hs.length>4?", …":"");
-    return `<div class="bar" style="grid-template-columns:minmax(0,190px) minmax(0,1fr) minmax(0,260px)"><span>${esc(p.name)}</span><div class="alloc">${segs}</div><span class="small muted" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${hs.length?list+` · cash ${Math.round((p.cash??0)*100)}%`:"All cash"}</span></div>`;
-  }).join("");
 }
 
 // ---------- feed
@@ -348,9 +409,9 @@ function renderCad(){
   $("cadMap").innerHTML=`<table><thead><tr><th>US fund</th><th>What it holds</th><th>Canadian-listed examples</th></tr></thead><tbody>${Object.entries(c.map).map(([k,m])=>`<tr><td>${esc(k)}</td><td>${esc(m.category)}</td><td>${esc(m.examples)}</td></tr>`).join("")}</tbody></table>
     <p class="small muted" style="margin-top:8px">Assumes unhedged Canadian-listed funds tracking the same index (so returns are the US fund converted to CAD daily), ${(c.assumptions.per_side_cost*100).toFixed(2)}% cost per trade, and ${(c.assumptions.fx_conversion_per_side_no_equivalent*100).toFixed(1)}% extra currency-conversion cost per trade for ${esc(c.assumptions.no_canadian_equivalent.join(", "))}. Fund fees and US dividend withholding tax are not modelled. Verify each fund before any real trade.</p>`;
 }
-function renderMarket(){renderTabs();renderChart();renderTable();renderBars();renderHoldings();renderFeed();renderCosts();}
-function renderAll(){renderSystems();renderMarket();renderHealth();renderHoldout();renderCad();}
+
+function renderMarket(){renderPickers();renderHero();renderScore();renderHolds();renderTable();renderBars();renderFeed();renderCosts();}
+function renderAll(){renderMoves();renderSignal();renderMarket();renderHealth();renderHoldout();renderCad();}
 renderAll();
-matchMedia("(prefers-color-scheme: dark)").addEventListener("change",renderAll);
 })();
 </script></body></html>
