@@ -215,3 +215,15 @@ def test_crypto_ai_is_shown_its_waiting_order(tmp_path, monkeypatch):
 def test_etf_ai_prompt_unchanged_when_nothing_waits():
     assert overlay.waiting_order_note(None) == "" and overlay.waiting_order_note({}) == ""
     assert "all cash" in overlay.waiting_order_note({"BTC-USD": 0.0})
+
+
+def test_holiday_placeholder_bars_are_not_trading_days(tmp_path, monkeypatch):
+    """D-048: a date where every symbol has a flat, zero-volume bar is dropped; one thin fund day is kept."""
+    import lab.data as data_mod
+    idx = pd.to_datetime(["2026-12-23", "2026-12-24", "2026-12-25", "2026-12-28"])
+    def frame(px, vols):
+        return pd.DataFrame({"open": px, "high": px, "low": px, "close": px, "volume": vols}, index=idx)
+    frames = {"AAA": frame([1, 2, 2, 3], [5, 5, 0, 5]), "BBB": frame([1, 1, 1, 1], [5, 0, 0, 5])}
+    monkeypatch.setattr(data_mod, "load", lambda s: frames[s])
+    p = data_mod.panel(["AAA", "BBB"])
+    assert list(p.index.strftime("%m-%d")) == ["12-23", "12-24", "12-28"]

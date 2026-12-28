@@ -154,6 +154,20 @@ def validate(df: pd.DataFrame, max_abs_daily_move: float = 0.6) -> list[str]:
     return problems
 
 
+def _phantom(df: pd.DataFrame) -> pd.Series:
+    """Placeholder bar: no volume and no price movement (open = high = low = close)."""
+    return (df["volume"].fillna(0) == 0) & (df["open"] == df["close"]) & (df["high"] == df["low"]) \
+        & (df["open"] == df["high"])
+
+
 def panel(symbols, field: str = "close") -> pd.DataFrame:
-    """Wide frame of one field for several symbols (outer-joined on dates)."""
-    return pd.concat({s: load(s)[field] for s in symbols}, axis=1).sort_index()
+    """Wide frame of one field for several symbols (outer-joined on dates).
+
+    D-048: a date on which EVERY symbol has a placeholder bar (no volume, no movement) or no bar is
+    not a trading day. The data provider briefly served such bars for the 25 Dec 2026 market holiday;
+    trading on them filled orders at the previous close. Single thinly traded days of one fund are kept.
+    """
+    frames = {s: load(s) for s in symbols}
+    out = pd.concat({s: f[field] for s, f in frames.items()}, axis=1).sort_index()
+    real = pd.concat({s: ~_phantom(f) for s, f in frames.items()}, axis=1).reindex(out.index).fillna(False)
+    return out[real.any(axis=1)]
