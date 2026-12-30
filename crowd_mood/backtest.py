@@ -216,7 +216,7 @@ def write(res: dict) -> None:
          f"- A1 Ether (reported, not decisive): fear {pct(A1e['mean_after_fear'])}, greed {pct(A1e['mean_after_greed'])}, p = {A1e['p']:.0%}.",
          f"- A1 Bitcoin 5-day (reported): fear {pct(res['A1_btc_5d']['mean_after_fear'])}, greed {pct(res['A1_btc_5d']['mean_after_greed'])}, p = {res['A1_btc_5d']['p']:.0%}.",
          f"- A2 costs: {A2['costs_plain']:.0f} → {A2['costs_brake']:.0f} dollars on $5,000; {A2['rotations']} rotations in the luck check.",
-         f"- B1 5-day average excess {pct(B.get('mean_ex5'), 2)}; share of spikes followed by underperformance {pct(B.get('share_negative_20'), 0)}; dropped names: {B.get('dropped') or 'none'}.",
+         f"- B1 5-day average excess {pct(B.get('mean_ex5'), 2)}; share of spikes followed by underperformance {B.get('share_negative_20', 0):.0%}; dropped names: {B.get('dropped') or 'none'}.",
          ]
     for sym, c in C.items():
         L.append(f"- {sym} Wikipedia spikes (description only): {c['events']} events, next 20 days {pct(c['mean_fwd20_after_spike'])} "
