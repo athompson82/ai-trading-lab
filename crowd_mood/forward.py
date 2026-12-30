@@ -15,11 +15,25 @@ HORIZONS = (1, 5, 20)
 READOUTS = (40, 90)
 
 
+INDEX_FUNDS = {"SPY", "QQQ", "VOO", "IVV", "VTI", "DIA", "IWM", "SPX", "NDX", "SPXL", "TQQQ", "SQQQ", "UVXY", "VIX"}
+ALIASES = {"GOOG": "GOOGL"}
+
+
+def companies(rows: list[dict], n: int = 10) -> list[str]:
+    """Top n single companies from a forum list (pre-registration change log, 30 Dec 2026)."""
+    out = []
+    for r in rows:
+        t = ALIASES.get(r["ticker"], r["ticker"])
+        if t and t not in INDEX_FUNDS and t not in out:
+            out.append(t)
+    return out[:n]
+
+
 def cohorts() -> list[tuple[str, list[str]]]:
     out = []
     for p in sorted(SNAP.glob("*.json")):
         s = json.loads(p.read_text())
-        tks = [r["ticker"] for r in (s.get("forum_stocks") or [])][:10]
+        tks = companies(s.get("forum_stocks") or [])
         if tks:
             out.append((s["date"], tks))
     return out

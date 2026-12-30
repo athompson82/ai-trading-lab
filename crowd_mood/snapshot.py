@@ -52,7 +52,7 @@ def take() -> dict:
         return out
 
     attempt("fear_greed", fng)
-    attempt("forum_stocks", lambda: sources.apewisdom("all-stocks"))
+    attempt("forum_stocks", lambda: sources.apewisdom("all-stocks", top=30))
     attempt("wallstreetbets", lambda: sources.apewisdom("wallstreetbets"))
     attempt("forum_crypto", lambda: sources.apewisdom("all-crypto"))
     attempt("wikipedia", wiki)

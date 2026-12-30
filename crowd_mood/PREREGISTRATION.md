@@ -71,4 +71,8 @@ Nothing automatic. A supported claim becomes a candidate "version 2" idea for th
 to run beside the originals; trading changes always need the owner.
 
 ## Change log (after this commit)
-_(none yet)_
+- **30 Dec 2026, before any outcome existed** (one snapshot taken, no prices loaded): the forum list mixes in
+  index funds (SPY, QQQ, VOO) and lists both Alphabet share classes. Test C's cohort is therefore defined as the top
+  10 *single companies*: broad index funds are skipped (SPY, QQQ, VOO, IVV, VTI, DIA, IWM, SPX, NDX, SPXL, TQQQ, SQQQ,
+  UVXY, VIX) and GOOG is merged into GOOGL; further names fill the list to 10. Prediction-market odds below 2% or above
+  98% are left out of the context list (they carry little information).

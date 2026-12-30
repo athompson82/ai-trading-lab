@@ -119,7 +119,7 @@ def parse_polymarket(events: list, top: int = 8) -> list[dict]:
                 yes = float(prices[[o.lower() for o in outcomes].index("yes")])
             except Exception:
                 continue
-            if m.get("closed") or not (0.0 <= yes <= 1.0):
+            if m.get("closed") or not (0.02 <= yes <= 0.98):
                 continue
             out.append({"event": title[:120], "question": str(m.get("question", ""))[:160], "yes": round(yes, 4),
                         "volume24h": round(_num(m.get("volume24hr"), 0) or 0, 0), "slug": e.get("slug")})

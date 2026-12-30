@@ -60,3 +60,8 @@ def test_snapshot_keeps_first_of_day(tmp_path, monkeypatch):
     monkeypatch.setattr(snapshot, "SNAP", tmp_path / "s"); monkeypatch.setattr(snapshot, "HERE", tmp_path)
     p = snapshot.save({"date": "2027-01-01", "x": 1}); snapshot.save({"date": "2027-01-01", "x": 2})
     assert json.loads(p.read_text())["x"] == 1
+
+
+def test_cohort_skips_index_funds_and_merges_alphabet():
+    rows = [{"ticker": t} for t in ["SPY", "MU", "NVDA", "GOOGL", "QQQ", "GOOG", "XRX"]]
+    assert forward.companies(rows) == ["MU", "NVDA", "GOOGL", "XRX"]
