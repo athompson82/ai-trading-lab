@@ -1,0 +1,78 @@
+name: crowd-mood
+
+# Crowd Mood watcher (D-049): report-only research on public crowd-mood data. Never trades.
+# Works only on branch crowd-mood/phase1; it never touches the main trial's ledger, state or schedule.
+# Downloaded history and stock prices stay in this repository's Actions cache, not in git.
+on:
+  schedule:
+    - cron: "33 4 * * *"   # nightly snapshot, after the main trial's run
+  workflow_dispatch:
+    inputs:
+      task:
+        description: "nightly = snapshot + forward check; development = run the pre-registered historical tests"
+        required: true
+        default: nightly
+        type: choice
+        options: [nightly, development]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: crowd-mood
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: crowd-mood/phase1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+
+      - name: Restore Crowd Mood data
+        uses: actions/cache/restore@v4
+        with:
+          path: crowd_mood/data
+          key: crowd-mood-data-${{ github.run_id }}
+          restore-keys: crowd-mood-data-
+
+      - name: Nightly snapshot
+        if: github.event_name == 'schedule' || inputs.task == 'nightly'
+        run: python -m crowd_mood.snapshot
+
+      - name: Forward check (forum hype vs S&P 500)
+        if: github.event_name == 'schedule' || inputs.task == 'nightly'
+        continue-on-error: true
+        env:
+          TIINGO_API_KEY: ${{ secrets.TIINGO_API_KEY }}
+        run: python -m crowd_mood.forward
+
+      - name: Development test (pre-registered; never the holdout)
+        if: inputs.task == 'development'
+        env:
+          TIINGO_API_KEY: ${{ secrets.TIINGO_API_KEY }}
+        run: python -m crowd_mood.backtest development
+
+      - name: Save Crowd Mood data
+        if: always()
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: crowd_mood/data
+          key: crowd-mood-data-${{ github.run_id }}
+
+      - name: Commit snapshots and results to crowd-mood/phase1
+        if: always()
+        run: |
+          git config user.name "crowd-mood-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add crowd_mood/snapshots crowd_mood/latest.json crowd_mood/results 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "Crowd Mood: ${{ inputs.task || 'nightly' }} $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3 4; do git push && break; sleep $((i*10)); git pull --rebase; done
