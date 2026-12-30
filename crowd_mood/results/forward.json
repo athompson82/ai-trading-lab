@@ -1,0 +1,22 @@
+{
+ "cohorts": 1,
+ "first": "2026-12-30",
+ "last": "2026-12-30",
+ "skipped_prices": [],
+ "h1": {
+  "n": 0,
+  "mean": null,
+  "t": null
+ },
+ "h5": {
+  "n": 0,
+  "mean": null,
+  "t": null
+ },
+ "h20": {
+  "n": 0,
+  "mean": null,
+  "t": null
+ },
+ "verdict": "collecting: 0 of 40 finished 20-day cohorts before the first read-out"
+}
