@@ -141,6 +141,8 @@ a{color:#7DBBFF}
 
 <section class="card" id="signal" style="display:none"></section>
 
+<section class="card" id="crowd" style="display:none"></section>
+
 <section class="card" style="display:flex;flex-direction:column;gap:14px">
   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:baseline"><h2 class="big2">All the numbers</h2><span class="small muted" id="numbersFor"></span></div>
   <div class="scroll"><table id="table"></table></div>
@@ -338,6 +340,26 @@ function renderSignal(){
    <div style="flex:0 1 240px;padding:12px 14px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line)"><div class="small muted">${s.result?"RESULT":"NEXT"}</div><div style="font-weight:600">${esc(s.result||(s.have<s.wanted?"Last "+(s.wanted-s.have)+" download in early January, then the test runs":"The test runs next"))}</div></div>`;
 }
 
+
+// ---------- crowd mood (D-049)
+function renderCrowd(){
+  const c=DATA.crowd; if(!c){return;}
+  const el=$("crowd"); el.style.display="flex"; el.style.cssText+="flex-wrap:wrap;gap:16px 28px;align-items:flex-start";
+  const f=c.fng||{}; const v=f.value; const col=v==null?"var(--muted)":v<=25?"var(--bad)":v<45?"#FF8A5B":v<=55?"var(--muted)":v<75?"#9BE27A":"var(--good)";
+  const gauge=v==null?`<p class="small muted">Fear &amp; Greed unavailable tonight.</p>`:
+    `<div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-family:var(--head);font-size:34px;font-weight:700;color:${col}">${Math.round(v)}</span><span style="font-weight:600;color:${col}">${esc(f.label||"")}</span></div>
+     <div style="position:relative;height:10px;border-radius:6px;background:linear-gradient(90deg,#FF5C6C,#FF8A5B 30%,#8E94A6 50%,#9BE27A 70%,#3DDC97)"><div style="position:absolute;top:-4px;left:calc(${v}% - 3px);width:6px;height:18px;border-radius:3px;background:#fff;box-shadow:0 0 0 2px #0E1016"></div></div>
+     <div style="display:flex;justify-content:space-between" class="small muted"><span>Panic</span><span>Euphoria</span></div>`;
+  const hype=(c.hype||[]).map(h=>{const ch=h.before?Math.round((h.mentions/h.before-1)*100):null;return `<li style="display:flex;justify-content:space-between;gap:8px"><span><b style="font-family:var(--mono)">${esc(h.ticker)}</b> <span class="small muted">${esc((h.name||"").slice(0,22))}</span></span><span class="small" style="font-family:var(--mono)">${h.mentions}${ch==null?"":` <span class="${ch>=0?"pos":"neg"}">${ch>=0?"+":""}${ch}%</span>`}</span></li>`;}).join("");
+  const odds=(c.odds||[]).map(o=>`<li style="display:flex;justify-content:space-between;gap:8px"><span class="small">${esc(o.question)}</span><b style="font-family:var(--mono)">${Math.round(o.yes*100)}%</b></li>`).join("");
+  const tests=(c.development||[]).map(d=>`<li class="small"><b>${esc(d.verdict)}</b> · ${esc(d.name)}</li>`).join("");
+  el.innerHTML=`<div style="flex:1 1 100%"><h2 class="lab">Crowd Mood · watch-only, never trades</h2><p style="font-family:var(--head);font-size:21px;font-weight:700;margin-top:2px">What is the crowd feeling tonight?</p><p class="small muted">Snapshot ${esc(c.date||"")}. A separate test of whether crowd mood predicts prices. <a href="${esc(c.link)}" target="_blank" rel="noopener">Plan, data and results</a></p></div>
+   <div style="flex:1 1 220px;display:flex;flex-direction:column;gap:6px"><div class="small muted">CRYPTO FEAR &amp; GREED</div>${gauge}</div>
+   <div style="flex:1 1 240px"><div class="small muted" style="margin-bottom:6px">MOST-DISCUSSED COMPANIES ON THE FORUMS (24H MENTIONS)</div><ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:4px">${hype||'<li class="small muted">Unavailable tonight.</li>'}</ul></div>
+   <div style="flex:1 1 260px"><div class="small muted" style="margin-bottom:6px">BETTING-MARKET ODDS</div><ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px">${odds||'<li class="small muted">Unavailable tonight.</li>'}</ul></div>
+   <div style="flex:1 1 100%;padding:12px 14px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line)"><div class="small muted">TESTS SO FAR</div>${tests?`<ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:3px;margin:4px 0">${tests}</ul>`:""}<div class="small">Forum hype test: ${esc(c.forward||"starts collecting tonight")}</div></div>`;
+}
+
 // ---------- table
 const COLS=[["name","Portfolio",0],["value","Value",1],["ret","Return since 24 Nov",1],["scored","Scored (from 14 Dec)",1],["week","This week",1],["mdd","Worst drop",1],["vol","Volatility",1],["sharpe","Sharpe",1],["luck","Beat % random",1],["trades","Trades",1],["costs","Costs paid",1],["cash","Cash now",1]];
 let sortKey="ret",sortDir=-1;
@@ -411,7 +433,7 @@ function renderCad(){
 }
 
 function renderMarket(){renderPickers();renderHero();renderScore();renderHolds();renderTable();renderBars();renderFeed();renderCosts();}
-function renderAll(){renderMoves();renderSignal();renderMarket();renderHealth();renderHoldout();renderCad();}
+function renderAll(){renderMoves();renderSignal();renderCrowd();renderMarket();renderHealth();renderHoldout();renderCad();}
 renderAll();
 })();
 </script></body></html>

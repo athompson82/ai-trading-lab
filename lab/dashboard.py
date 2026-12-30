@@ -391,6 +391,46 @@ def _signal_lab() -> dict | None:
             "link": REPO_URL + "/tree/signal-lab/phase1/signal_lab"}
 
 
+CROWD_RAW = "https://raw.githubusercontent.com/athompson82/ai-trading-lab/crowd-mood/phase1/crowd_mood/"
+
+
+def _crowd_mood() -> dict | None:
+    """D-049: tonight's crowd-mood snapshot and test status, read from its branch (fails soft)."""
+    import json as _json
+    import urllib.request
+
+    def get(path):
+        with urllib.request.urlopen(CROWD_RAW + path, timeout=6) as r:
+            return r.read().decode()
+    try:
+        snap = _json.loads(get("latest.json"))
+    except Exception:
+        return None
+    idx = {"SPY", "QQQ", "VOO", "IVV", "VTI", "DIA", "IWM", "SPX", "NDX", "SPXL", "TQQQ", "SQQQ", "UVXY", "VIX"}
+    hype, seen = [], set()
+    for r in snap.get("forum_stocks") or []:
+        t = {"GOOG": "GOOGL"}.get(r.get("ticker"), r.get("ticker"))
+        if t and t not in idx and t not in seen:
+            seen.add(t)
+            hype.append({"ticker": t, "name": r.get("name"), "mentions": r.get("mentions"), "before": r.get("mentions_24h_ago")})
+    fwd, dev = None, []
+    try:
+        fwd = _json.loads(get("results/forward.json")).get("verdict")
+    except Exception:
+        pass
+    try:
+        for line in get("results/DEVELOPMENT.md").splitlines():
+            if line.startswith("- **A1,") or line.startswith("- **A2,") or line.startswith("- **B1,"):
+                head = line.split(":**", 1)
+                dev.append({"name": head[0].replace("- **", "").split(", ", 1)[-1],
+                            "verdict": head[1].strip().split(".", 1)[0] if len(head) > 1 else ""})
+    except Exception:
+        pass
+    return {"date": snap.get("date"), "fng": snap.get("fear_greed"), "hype": hype[:6],
+            "odds": (snap.get("prediction_markets") or [])[:3], "forward": fwd, "development": dev,
+            "link": REPO_URL + "/tree/crowd-mood/phase1/crowd_mood"}
+
+
 def payload() -> dict:
     d = collect()
     now = datetime.now(timezone.utc)
@@ -439,7 +479,7 @@ def payload() -> dict:
         "health": {"last_run": last_run, "completed": rel["completed"], "expected": rel["expected"],
                    "missed": rel["missed"][-10:], "errors": rel["errors"], "ledger_ok": d["chain_ok"],
                    "ledger_msg": d["chain_msg"], "ai_month": ai_month, "ai_cap": 50},
-        "moves": moves, "tonight": _tonight(ports, moves), "day": day_n, "signal_lab": _signal_lab(),
+        "moves": moves, "tonight": _tonight(ports, moves), "day": day_n, "signal_lab": _signal_lab(), "crowd": _crowd_mood(),
         "asset_names": ASSET_NAMES, "fix_d046": FIX_D046,
         "links": {"repo": REPO_URL, "ask": "https://claude.ai/artifact/FndLCFizNc6Y7xAzXkJ4Z2"},
     }
