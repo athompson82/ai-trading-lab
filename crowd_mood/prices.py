@@ -1,7 +1,7 @@
 """Price cache for Crowd Mood. Stocks from Tiingo (cached in Actions, never committed), crypto from Coinbase.
 
 Tiingo's free tier allows 500 distinct symbols a month and 50 requests an hour, shared with the main trial and
-Signal Lab. This module allows at most MONTHLY_CAP new symbols a month and MAX_REQUESTS requests per process.
+Signal Lab. This module allows at most MONTHLY_CAP new symbols a month and MAX_REQUESTS requests per run (kept small so the main trial never meets the hourly limit).
 """
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parent / "data"
 PRICES = ROOT / "prices"
 USAGE = ROOT / "tiingo_usage.json"
 MONTHLY_CAP = 150
-MAX_REQUESTS = 20
+MAX_REQUESTS = 12
 _requests = 0
 
 
