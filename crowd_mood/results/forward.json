@@ -1,11 +1,13 @@
 {
- "cohorts": 1,
+ "cohorts": 2,
  "first": "2026-12-30",
- "last": "2026-12-30",
- "skipped_prices": [],
+ "last": "2026-12-31",
+ "skipped_prices": [
+  "XRX"
+ ],
  "h1": {
-  "n": 0,
-  "mean": null,
+  "n": 1,
+  "mean": -0.007265736681232338,
   "t": null
  },
  "h5": {

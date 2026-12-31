@@ -1,0 +1,539 @@
+{
+ "date": "2026-12-31",
+ "errors": {},
+ "fear_greed": {
+  "as_of": "2026-12-31",
+  "label": "Extreme fear",
+  "value": 19.0,
+  "week_ago": 13.0
+ },
+ "fetched_at": "2026-12-31T12:37:33Z",
+ "forum_crypto": [
+  {
+   "mentions": 62,
+   "mentions_24h_ago": 83,
+   "name": "Bitcoin",
+   "rank": 1,
+   "rank_24h_ago": 1,
+   "ticker": "BTC.X",
+   "upvotes": 314
+  },
+  {
+   "mentions": 22,
+   "mentions_24h_ago": 30,
+   "name": "Ethereum",
+   "rank": 2,
+   "rank_24h_ago": 2,
+   "ticker": "ETH.X",
+   "upvotes": 130
+  },
+  {
+   "mentions": 8,
+   "mentions_24h_ago": 9,
+   "name": "Solana",
+   "rank": 3,
+   "rank_24h_ago": 3,
+   "ticker": "SOL.X",
+   "upvotes": 45
+  },
+  {
+   "mentions": 3,
+   "mentions_24h_ago": 5,
+   "name": "XRP",
+   "rank": 4,
+   "rank_24h_ago": 6,
+   "ticker": "XRP.X",
+   "upvotes": 9
+  },
+  {
+   "mentions": 2,
+   "mentions_24h_ago": 3,
+   "name": "Chainlink",
+   "rank": 5,
+   "rank_24h_ago": 11,
+   "ticker": "LINK.X",
+   "upvotes": 3
+  },
+  {
+   "mentions": 2,
+   "mentions_24h_ago": 4,
+   "name": "USD Coin",
+   "rank": 6,
+   "rank_24h_ago": 9,
+   "ticker": "USDC.X",
+   "upvotes": -8
+  },
+  {
+   "mentions": 1,
+   "mentions_24h_ago": 1,
+   "name": "BitUP Token",
+   "rank": 7,
+   "rank_24h_ago": 77,
+   "ticker": "BUT.X",
+   "upvotes": 1
+  },
+  {
+   "mentions": 1,
+   "mentions_24h_ago": 1,
+   "name": "Temtum",
+   "rank": 8,
+   "rank_24h_ago": 76,
+   "ticker": "TEM.X",
+   "upvotes": 2
+  },
+  {
+   "mentions": 1,
+   "mentions_24h_ago": 1,
+   "name": "HubDao",
+   "rank": 9,
+   "rank_24h_ago": 80,
+   "ticker": "HD.X",
+   "upvotes": 1
+  },
+  {
+   "mentions": 1,
+   "mentions_24h_ago": 1,
+   "name": "Lukki Operating Token",
+   "rank": 10,
+   "rank_24h_ago": 78,
+   "ticker": "LOT.X",
+   "upvotes": 2
+  }
+ ],
+ "forum_stocks": [
+  {
+   "mentions": 286,
+   "mentions_24h_ago": 290,
+   "name": "SPDR S&amp;P 500 ETF Trust",
+   "rank": 1,
+   "rank_24h_ago": 1,
+   "ticker": "SPY",
+   "upvotes": 885
+  },
+  {
+   "mentions": 170,
+   "mentions_24h_ago": 118,
+   "name": "NVIDIA",
+   "rank": 2,
+   "rank_24h_ago": 3,
+   "ticker": "NVDA",
+   "upvotes": 746
+  },
+  {
+   "mentions": 146,
+   "mentions_24h_ago": 231,
+   "name": "Micron Technology",
+   "rank": 3,
+   "rank_24h_ago": 2,
+   "ticker": "MU",
+   "upvotes": 284
+  },
+  {
+   "mentions": 111,
+   "mentions_24h_ago": 69,
+   "name": "Invesco QQQ ETF",
+   "rank": 4,
+   "rank_24h_ago": 4,
+   "ticker": "QQQ",
+   "upvotes": 352
+  },
+  {
+   "mentions": 54,
+   "mentions_24h_ago": 26,
+   "name": "DTE Energy",
+   "rank": 5,
+   "rank_24h_ago": 11,
+   "ticker": "DTE",
+   "upvotes": 547
+  },
+  {
+   "mentions": 54,
+   "mentions_24h_ago": 14,
+   "name": "Palo Alto Networks",
+   "rank": 6,
+   "rank_24h_ago": 27,
+   "ticker": "PANW",
+   "upvotes": 200
+  },
+  {
+   "mentions": 54,
+   "mentions_24h_ago": 38,
+   "name": "SpaceX",
+   "rank": 7,
+   "rank_24h_ago": 10,
+   "ticker": "SPCX",
+   "upvotes": 376
+  },
+  {
+   "mentions": 50,
+   "mentions_24h_ago": 27,
+   "name": "Palantir",
+   "rank": 8,
+   "rank_24h_ago": 13,
+   "ticker": "PLTR",
+   "upvotes": 330
+  },
+  {
+   "mentions": 34,
+   "mentions_24h_ago": 57,
+   "name": "Alphabet (Google)",
+   "rank": 9,
+   "rank_24h_ago": 6,
+   "ticker": "GOOG",
+   "upvotes": 80
+  },
+  {
+   "mentions": 30,
+   "mentions_24h_ago": 19,
+   "name": "Energy Transfer Partners",
+   "rank": 10,
+   "rank_24h_ago": 16,
+   "ticker": "ET",
+   "upvotes": 46
+  },
+  {
+   "mentions": 29,
+   "mentions_24h_ago": 12,
+   "name": "Tesla",
+   "rank": 11,
+   "rank_24h_ago": 21,
+   "ticker": "TSLA",
+   "upvotes": 295
+  },
+  {
+   "mentions": 29,
+   "mentions_24h_ago": 68,
+   "name": "Alphabet (Google)",
+   "rank": 12,
+   "rank_24h_ago": 5,
+   "ticker": "GOOGL",
+   "upvotes": 87
+  },
+  {
+   "mentions": 26,
+   "mentions_24h_ago": 1,
+   "name": "BlackBerry",
+   "rank": 13,
+   "rank_24h_ago": 362,
+   "ticker": "BB",
+   "upvotes": 41
+  },
+  {
+   "mentions": 25,
+   "mentions_24h_ago": 4,
+   "name": "ON Semiconductor",
+   "rank": 14,
+   "rank_24h_ago": 84,
+   "ticker": "ON",
+   "upvotes": 230
+  },
+  {
+   "mentions": 25,
+   "mentions_24h_ago": 1,
+   "name": "Global Partners LP",
+   "rank": 15,
+   "rank_24h_ago": 572,
+   "ticker": "GLP",
+   "upvotes": 1210
+  },
+  {
+   "mentions": 24,
+   "mentions_24h_ago": 20,
+   "name": "Sandisk",
+   "rank": 16,
+   "rank_24h_ago": 15,
+   "ticker": "SNDK",
+   "upvotes": 290
+  },
+  {
+   "mentions": 22,
+   "mentions_24h_ago": 10,
+   "name": "CrowdStrike",
+   "rank": 17,
+   "rank_24h_ago": 52,
+   "ticker": "CRWD",
+   "upvotes": 80
+  },
+  {
+   "mentions": 22,
+   "mentions_24h_ago": 45,
+   "name": "Chindata",
+   "rank": 18,
+   "rank_24h_ago": 9,
+   "ticker": "CD",
+   "upvotes": 47
+  },
+  {
+   "mentions": 21,
+   "mentions_24h_ago": 19,
+   "name": "AMD",
+   "rank": 19,
+   "rank_24h_ago": 14,
+   "ticker": "AMD",
+   "upvotes": 74
+  },
+  {
+   "mentions": 17,
+   "mentions_24h_ago": 42,
+   "name": "Vanguard S&amp;P 500 ETF",
+   "rank": 20,
+   "rank_24h_ago": 7,
+   "ticker": "VOO",
+   "upvotes": 87
+  },
+  {
+   "mentions": 17,
+   "mentions_24h_ago": 5,
+   "name": "BlackRock Institutional Trust Company N.A. - BTC iShares 20+ Year Trea",
+   "rank": 21,
+   "rank_24h_ago": 60,
+   "ticker": "TLT",
+   "upvotes": 25
+  },
+  {
+   "mentions": 16,
+   "mentions_24h_ago": 11,
+   "name": "Apple",
+   "rank": 22,
+   "rank_24h_ago": 34,
+   "ticker": "AAPL",
+   "upvotes": 32
+  },
+  {
+   "mentions": 16,
+   "mentions_24h_ago": 38,
+   "name": "Xerox",
+   "rank": 23,
+   "rank_24h_ago": 8,
+   "ticker": "XRX",
+   "upvotes": 18
+  },
+  {
+   "mentions": 16,
+   "mentions_24h_ago": 28,
+   "name": "Gartner",
+   "rank": 24,
+   "rank_24h_ago": 12,
+   "ticker": "IT",
+   "upvotes": 40
+  },
+  {
+   "mentions": 16,
+   "mentions_24h_ago": 20,
+   "name": "Meta Platforms (Facebook)",
+   "rank": 25,
+   "rank_24h_ago": 17,
+   "ticker": "META",
+   "upvotes": 59
+  },
+  {
+   "mentions": 15,
+   "mentions_24h_ago": 10,
+   "name": "Direxion Shares ETF Trust - Direxion Daily Semiconductor Bull 3X Share",
+   "rank": 26,
+   "rank_24h_ago": 36,
+   "ticker": "SOXL",
+   "upvotes": 22
+  },
+  {
+   "mentions": 14,
+   "mentions_24h_ago": 11,
+   "name": "Microsoft",
+   "rank": 27,
+   "rank_24h_ago": 33,
+   "ticker": "MSFT",
+   "upvotes": 41
+  },
+  {
+   "mentions": 14,
+   "mentions_24h_ago": 12,
+   "name": "Antero Midstream",
+   "rank": 28,
+   "rank_24h_ago": 35,
+   "ticker": "AM",
+   "upvotes": 43
+  },
+  {
+   "mentions": 13,
+   "mentions_24h_ago": 4,
+   "name": "Moderna",
+   "rank": 29,
+   "rank_24h_ago": 74,
+   "ticker": "MRNA",
+   "upvotes": 12
+  },
+  {
+   "mentions": 13,
+   "mentions_24h_ago": 15,
+   "name": "New York Times",
+   "rank": 30,
+   "rank_24h_ago": 19,
+   "ticker": "NYT",
+   "upvotes": 165
+  }
+ ],
+ "prediction_markets": [
+  {
+   "event": "Fed Decision in January?",
+   "question": "Will the Fed increase interest rates by 25 bps after the January 2027 meeting?",
+   "slug": "fed-decision-in-january-20260729233815502",
+   "volume24h": 349939.0,
+   "yes": 0.895
+  },
+  {
+   "event": "Fed Decision in January?",
+   "question": "Will there be no change in Fed interest rates after the January 2027 meeting?",
+   "slug": "fed-decision-in-january-20260729233815502",
+   "volume24h": 313328.0,
+   "yes": 0.095
+  },
+  {
+   "event": "What price will Bitcoin hit in December?",
+   "question": "Will Bitcoin reach $55,000 in December?",
+   "slug": "what-price-will-bitcoin-hit-in-december-2026",
+   "volume24h": 269903.0,
+   "yes": 0.0235
+  },
+  {
+   "event": "What price will Bitcoin hit in December?",
+   "question": "Will Bitcoin dip to $47,500 in December?",
+   "slug": "what-price-will-bitcoin-hit-in-december-2026",
+   "volume24h": 226859.0,
+   "yes": 0.0285
+  },
+  {
+   "event": "What price will Bitcoin hit in December?",
+   "question": "Will Bitcoin reach $52,500 in December?",
+   "slug": "what-price-will-bitcoin-hit-in-december-2026",
+   "volume24h": 220247.0,
+   "yes": 0.198
+  },
+  {
+   "event": "What price will Bitcoin hit in 2026?",
+   "question": "Will Bitcoin reach $55,000 by December 31, 2026?",
+   "slug": "what-price-will-bitcoin-hit-before-2027",
+   "volume24h": 120142.0,
+   "yes": 0.023
+  },
+  {
+   "event": "Bitcoin above ___ on December 31?",
+   "question": "Will the price of Bitcoin be above $50,000 on December 31?",
+   "slug": "bitcoin-above-on-december-31-2026",
+   "volume24h": 94852.0,
+   "yes": 0.885
+  },
+  {
+   "event": "When will Bitcoin hit $150k?",
+   "question": "Will Bitcoin hit $150k by December 31, 2027?",
+   "slug": "when-will-bitcoin-hit-150k",
+   "volume24h": 85072.0,
+   "yes": 0.085
+  }
+ ],
+ "wallstreetbets": [
+  {
+   "mentions": 273,
+   "mentions_24h_ago": 260,
+   "name": "SPDR S&amp;P 500 ETF Trust",
+   "rank": 1,
+   "rank_24h_ago": 1,
+   "ticker": "SPY",
+   "upvotes": 608
+  },
+  {
+   "mentions": 156,
+   "mentions_24h_ago": 105,
+   "name": "NVIDIA",
+   "rank": 2,
+   "rank_24h_ago": 3,
+   "ticker": "NVDA",
+   "upvotes": 722
+  },
+  {
+   "mentions": 144,
+   "mentions_24h_ago": 228,
+   "name": "Micron Technology",
+   "rank": 3,
+   "rank_24h_ago": 2,
+   "ticker": "MU",
+   "upvotes": 284
+  },
+  {
+   "mentions": 100,
+   "mentions_24h_ago": 52,
+   "name": "Invesco QQQ ETF",
+   "rank": 4,
+   "rank_24h_ago": 6,
+   "ticker": "QQQ",
+   "upvotes": 238
+  },
+  {
+   "mentions": 51,
+   "mentions_24h_ago": 11,
+   "name": "Palo Alto Networks",
+   "rank": 5,
+   "rank_24h_ago": 35,
+   "ticker": "PANW",
+   "upvotes": 200
+  },
+  {
+   "mentions": 51,
+   "mentions_24h_ago": 38,
+   "name": "SpaceX",
+   "rank": 6,
+   "rank_24h_ago": 8,
+   "ticker": "SPCX",
+   "upvotes": 365
+  },
+  {
+   "mentions": 45,
+   "mentions_24h_ago": 27,
+   "name": "Palantir",
+   "rank": 7,
+   "rank_24h_ago": 11,
+   "ticker": "PLTR",
+   "upvotes": 83
+  },
+  {
+   "mentions": 42,
+   "mentions_24h_ago": 20,
+   "name": "DTE Energy",
+   "rank": 8,
+   "rank_24h_ago": 10,
+   "ticker": "DTE",
+   "upvotes": 507
+  },
+  {
+   "mentions": 33,
+   "mentions_24h_ago": 55,
+   "name": "Alphabet (Google)",
+   "rank": 9,
+   "rank_24h_ago": 5,
+   "ticker": "GOOG",
+   "upvotes": 80
+  },
+  {
+   "mentions": 26,
+   "mentions_24h_ago": 65,
+   "name": "Alphabet (Google)",
+   "rank": 10,
+   "rank_24h_ago": 4,
+   "ticker": "GOOGL",
+   "upvotes": 84
+  }
+ ],
+ "wikipedia": {
+  "BTC-USD": {
+   "date": "2026-12-30",
+   "median_28d": 3644.0,
+   "ratio": 0.63,
+   "views": 2307
+  },
+  "ETH-USD": {
+   "date": "2026-12-30",
+   "median_28d": 583.5,
+   "ratio": 0.79,
+   "views": 462
+  }
+ }
+}
