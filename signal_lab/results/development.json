@@ -1,0 +1,201 @@
+{
+ "1x": {
+  "development": {
+   "SPY buy & hold": {
+    "annual return": 0.14939853348733956,
+    "volatility": 0.17899397230965888,
+    "Sharpe": 0.8640711415881814,
+    "worst drop": -0.3369994047055106,
+    "turnover / yr": 0.0,
+    "costs paid $": 0.0,
+    "vs SPY": 0.0
+   },
+   "S simple rule": {
+    "annual return": 0.19660595981671292,
+    "volatility": 0.21651153478856253,
+    "Sharpe": 0.937479433908003,
+    "worst drop": -0.4603084407101481,
+    "turnover / yr": 7.855050967755744,
+    "costs paid $": 3018.9430694368943,
+    "vs SPY": 0.04720742632937336,
+    "avg picks / month": 6.185393258426966,
+    "random p50": 0.21654472479610087,
+    "random p95": 0.2466853506707592,
+    "pct of random beaten": 13.900000000000002,
+    "chain check (annual)": 0.19660595981671292
+   },
+   "M learning model": {
+    "annual return": 0.2302681444471122,
+    "volatility": 0.20928720968528683,
+    "Sharpe": 1.093841539195333,
+    "worst drop": -0.3951891239374795,
+    "turnover / yr": 7.844923842742812,
+    "costs paid $": 3907.1616230110967,
+    "vs SPY": 0.08086961095977263,
+    "avg picks / month": 18.39325842696629,
+    "random p50": 0.21768693525517124,
+    "random p95": 0.22869690543387058,
+    "pct of random beaten": 96.3,
+    "chain check (annual)": 0.2302681444471122
+   }
+  },
+  "dev sub-period 1": {
+   "SPY buy & hold": {
+    "annual return": 0.20243915027782067,
+    "volatility": 0.18559393250118952,
+    "Sharpe": 1.075866070651866,
+    "worst drop": -0.2180252288863529,
+    "turnover / yr": 0.0,
+    "costs paid $": 0.0,
+    "vs SPY": 0.0
+   },
+   "S simple rule": {
+    "annual return": 0.34885349705383684,
+    "volatility": 0.23391816676158608,
+    "Sharpe": 1.3965027079697048,
+    "worst drop": -0.17653069782600106,
+    "turnover / yr": 7.780725814575955,
+    "costs paid $": 419.46495314033524,
+    "vs SPY": 0.14641434677601617,
+    "avg picks / month": 6.610169491525424,
+    "random p50": 0.3447242102990611,
+    "random p95": 0.3962340055042822,
+    "pct of random beaten": 54.6,
+    "chain check (annual)": 0.34885349705383706
+   },
+   "M learning model": {
+    "annual return": 0.34218353346816044,
+    "volatility": 0.21911154474533245,
+    "Sharpe": 1.4491112475934558,
+    "worst drop": -0.21846499077809656,
+    "turnover / yr": 7.744251675165172,
+    "costs paid $": 405.57549176290377,
+    "vs SPY": 0.13974438319033977,
+    "avg picks / month": 19.06779661016949,
+    "random p50": 0.3468793830043809,
+    "random p95": 0.36704526207784666,
+    "pct of random beaten": 34.9,
+    "chain check (annual)": 0.34218353346816044
+   }
+  },
+  "dev sub-period 2": {
+   "SPY buy & hold": {
+    "annual return": 0.10171198691967742,
+    "volatility": 0.13287447660373133,
+    "Sharpe": 0.8071559393335607,
+    "worst drop": -0.19338746538573037,
+    "turnover / yr": 0.0,
+    "costs paid $": 0.0,
+    "vs SPY": 0.0
+   },
+   "S simple rule": {
+    "annual return": 0.09108392863204262,
+    "volatility": 0.13584906828860566,
+    "Sharpe": 0.7145575410394857,
+    "worst drop": -0.187648068526155,
+    "turnover / yr": 7.714245308861301,
+    "costs paid $": 200.37055960010545,
+    "vs SPY": -0.0106280582876348,
+    "avg picks / month": 5.4576271186440675,
+    "random p50": 0.1411222954691197,
+    "random p95": 0.19075330445047517,
+    "pct of random beaten": 5.5,
+    "chain check (annual)": 0.09108392863204262
+   },
+   "M learning model": {
+    "annual return": 0.14321563808324922,
+    "volatility": 0.13012806546927233,
+    "Sharpe": 1.0972360594739508,
+    "worst drop": -0.14845360025350618,
+    "turnover / yr": 7.735569359460594,
+    "costs paid $": 235.89180197757364,
+    "vs SPY": 0.0415036511635718,
+    "avg picks / month": 17.949152542372882,
+    "random p50": 0.14160965884935572,
+    "random p95": 0.15370437625499317,
+    "pct of random beaten": 58.5,
+    "chain check (annual)": 0.143215638083249
+   }
+  },
+  "dev sub-period 3": {
+   "SPY buy & hold": {
+    "annual return": 0.13518333579873443,
+    "volatility": 0.21025362318412705,
+    "Sharpe": 0.7139632975173796,
+    "worst drop": -0.3369994047055106,
+    "turnover / yr": 0.0,
+    "costs paid $": 0.0,
+    "vs SPY": 0.0
+   },
+   "S simple rule": {
+    "annual return": 0.13400195666740888,
+    "volatility": 0.2478404471553256,
+    "Sharpe": 0.631377492373338,
+    "worst drop": -0.4565026957136409,
+    "turnover / yr": 7.68313065523604,
+    "costs paid $": 227.35191163252566,
+    "vs SPY": -0.001181379131325544,
+    "avg picks / month": 6.483333333333333,
+    "random p50": 0.1534527759249601,
+    "random p95": 0.21276844437636358,
+    "pct of random beaten": 27.6,
+    "chain check (annual)": 0.1340019566674091
+   },
+   "M learning model": {
+    "annual return": 0.18571380745775135,
+    "volatility": 0.24852665406319488,
+    "Sharpe": 0.8117228946433216,
+    "worst drop": -0.39878392117361827,
+    "turnover / yr": 7.709346189084702,
+    "costs paid $": 268.3481577741354,
+    "vs SPY": 0.05053047165901692,
+    "avg picks / month": 18.166666666666668,
+    "random p50": 0.155767888265689,
+    "random p95": 0.17174822118340322,
+    "pct of random beaten": 99.7,
+    "chain check (annual)": 0.18571380745775112
+   }
+  }
+ },
+ "2x": {
+  "development": {
+   "SPY buy & hold": {
+    "annual return": 0.14927583996198135,
+    "volatility": 0.17899397230965894,
+    "Sharpe": 0.8640711415881798,
+    "worst drop": -0.3369994047055105,
+    "turnover / yr": 0.0,
+    "costs paid $": 0.0,
+    "vs SPY": 0.0
+   },
+   "S simple rule": {
+    "annual return": 0.1890660844626424,
+    "volatility": 0.21651371675359776,
+    "Sharpe": 0.9083339623546721,
+    "worst drop": -0.4608055507428044,
+    "turnover / yr": 7.85958665477625,
+    "costs paid $": 5675.972256327702,
+    "vs SPY": 0.03979024450066104,
+    "avg picks / month": 6.185393258426966,
+    "random p50": 0.20886377574941473,
+    "random p95": 0.2388280732069292,
+    "pct of random beaten": 13.900000000000002,
+    "chain check (annual)": 0.1890660844626424
+   },
+   "M learning model": {
+    "annual return": 0.22252050733682616,
+    "volatility": 0.20928928459830665,
+    "Sharpe": 1.0637029258795172,
+    "worst drop": -0.39564845299014406,
+    "turnover / yr": 7.849266025110957,
+    "costs paid $": 7318.420630638371,
+    "vs SPY": 0.07324466737484481,
+    "avg picks / month": 18.39325842696629,
+    "random p50": 0.21001387543415084,
+    "random p95": 0.2209584622838406,
+    "pct of random beaten": 96.3,
+    "chain check (annual)": 0.22252050733682593
+   }
+  }
+ }
+}
