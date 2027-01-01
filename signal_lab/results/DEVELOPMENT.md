@@ -1,5 +1,38 @@
 # Signal Lab phase 1: development results
 
+## Verdict on the development period (written 2027-01-01, before any holdout run)
+
+Checked against PREREGISTRATION.md §8. Only the development-period parts can be judged now. Every other
+criterion needs the holdout, which runs once and only with the owner's go-ahead.
+
+**S, simple rule (2+ insiders buying): FAILS. It cannot survive, whatever the holdout shows.**
+- Criterion 3 (beat the median random portfolio in at least 2 of 3 development sub-periods): met in
+  1 of 3 (54.6th, 5.5th and 27.6th percentile). Over the whole development period S beat only
+  13.9% of random portfolios drawn from the same pool of insider-bought stocks.
+- Its +4.7%/yr lead over SPY is not skill: random picks from the same pool did better
+  (median +21.65%/yr vs S's +19.66%/yr). See the survivorship note below.
+
+**M, learning model: PASSES every development-period check, so it goes to the holdout.**
+- Criterion 1, development part: net Sharpe 1.09 vs S's 0.94. ✓
+- Criterion 3: higher Sharpe than S in all 3 sub-periods (1.45 vs 1.40, 1.10 vs 0.71, 0.81 vs 0.63). ✓
+- Relevant but not yet a criterion: it beat 96.3% of same-size random portfolios over development, and
+  still 96.3% at 2× costs. Criteria 2 and 4 are judged on the holdout.
+
+**Cautions (no rule changes):**
+1. *Survivorship is large.* The universe is today's S&P 500, so even random picks made +21.8%/yr vs SPY's
+   +14.9%. The honest edge is M versus random picks from the same pool: about **+1.3%/yr** (23.03% vs a
+   median of 21.77%), just above the 95th-percentile line (22.87%).
+2. *Uneven.* Against random picks M ranked at the 34.9th, 58.5th and 99.7th percentile in the three
+   sub-periods, so most of its edge comes from the last one (about 2019-2023).
+3. *Deeper falls:* worst drop -39.5% vs SPY's -33.7%.
+4. *Practical:* about 18 picks a month, so around 54 small positions held at once. On US$5,000 that means
+   trades near the US$25 minimum; a real account would need fractional shares.
+
+**Next step:** the holdout (portfolios formed Nov 2023 to Mar 2026), run once, only with the owner's
+go-ahead. No settings were changed during development (`trials.json` is empty).
+
+---
+
 Implements `signal_lab/PREREGISTRATION.md` (with amendments A1, A2). Simulated money only.
 
 - Formation months used: 178; feature rows: 6,170; universe: 465 companies with purchases.
