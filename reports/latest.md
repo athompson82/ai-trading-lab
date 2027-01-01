@@ -1,17 +1,17 @@
 # Forward paper-trading report
-_Generated 2026-12-31 08:00 UTC from the ledger._
+_Generated 2027-01-01 02:07 UTC from the ledger._
 
 | arm | days | equity (USD) | return | vol (ann.) | Sharpe (ann.) | max drawdown |
 |---|---|---|---|---|---|---|
-| crypto_ai_trader | 37 | 4,838.22 | -3.24% | 11.2% | -2.91 | -4.8% |
-| crypto_bench_btc | 37 | 4,149.28 | -17.01% | 81.4% | -1.91 | -28.9% |
-| crypto_bench_btc_eth_50_50 | 37 | 4,431.23 | -11.38% | 73.8% | -1.29 | -25.1% |
-| crypto_trend | 37 | 5,000.00 | +0.00% | 0.0% | nan | 0.0% |
-| crypto_trend_ai | 37 | 5,000.00 | +0.00% | 0.0% | nan | 0.0% |
-| etf_ai_trader | 26 | 4,969.50 | -0.62% | 4.6% | -1.33 | -1.6% |
-| etf_bench_60_40 | 26 | 5,096.78 | +1.92% | 11.3% | 1.76 | -3.7% |
-| etf_bench_spy | 26 | 5,200.86 | +4.01% | 20.0% | 2.07 | -6.8% |
-| etf_trend | 26 | 4,900.91 | -1.99% | 7.2% | -2.79 | -2.3% |
-| etf_trend_ai | 26 | 4,900.91 | -1.99% | 7.2% | -2.79 | -2.3% |
+| crypto_ai_trader | 38 | 4,831.16 | -3.38% | 11.1% | -3.00 | -4.8% |
+| crypto_bench_btc | 38 | 4,096.67 | -18.07% | 80.3% | -2.04 | -28.9% |
+| crypto_bench_btc_eth_50_50 | 38 | 4,409.11 | -11.82% | 72.7% | -1.34 | -25.1% |
+| crypto_trend | 38 | 5,000.00 | +0.00% | 0.0% | nan | 0.0% |
+| crypto_trend_ai | 38 | 5,000.00 | +0.00% | 0.0% | nan | 0.0% |
+| etf_ai_trader | 27 | 4,939.71 | -1.22% | 4.9% | -2.41 | -2.1% |
+| etf_bench_60_40 | 27 | 5,054.28 | +1.07% | 11.4% | 0.96 | -3.7% |
+| etf_bench_spy | 27 | 5,156.66 | +3.12% | 19.9% | 1.59 | -6.8% |
+| etf_trend | 27 | 4,876.74 | -2.48% | 7.2% | -3.36 | -2.6% |
+| etf_trend_ai | 27 | 4,876.74 | -2.48% | 7.2% | -3.36 | -2.6% |
 
 Short-window Sharpe ratios are extremely noisy (see docs/PREREGISTRATION.md, section 3); do not read them as evidence of skill on their own.
