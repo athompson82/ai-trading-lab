@@ -1,17 +1,23 @@
 {
- "cohorts": 3,
+ "cohorts": 4,
  "first": "2026-12-30",
- "last": "2027-01-01",
+ "last": "2027-01-02",
  "skipped_prices": [
-  "NVDA",
-  "PANW",
-  "PLTR",
-  "SPCX",
-  "TSLA"
+  "AMD",
+  "BB",
+  "CD",
+  "DTE",
+  "ET",
+  "GOOGL",
+  "MU",
+  "ON",
+  "SNDK",
+  "SOXL",
+  "XRX"
  ],
  "h1": {
   "n": 2,
-  "mean": -0.0070694165402670345,
+  "mean": -0.008332119415361747,
   "t": null
  },
  "h5": {

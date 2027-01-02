@@ -1,26 +1,26 @@
 {
- "date": "2027-01-01",
+ "date": "2027-01-02",
  "errors": {},
  "fear_greed": {
-  "as_of": "2027-01-01",
+  "as_of": "2027-01-02",
   "label": "Extreme fear",
-  "value": 19.0,
+  "value": 12.0,
   "week_ago": 15.0
  },
- "fetched_at": "2027-01-01T13:03:51Z",
+ "fetched_at": "2027-01-02T11:40:56Z",
  "forum_crypto": [
   {
-   "mentions": 43,
-   "mentions_24h_ago": 62,
+   "mentions": 50,
+   "mentions_24h_ago": 43,
    "name": "Bitcoin",
    "rank": 1,
    "rank_24h_ago": 1,
    "ticker": "BTC.X",
-   "upvotes": 137
+   "upvotes": 112
   },
   {
-   "mentions": 24,
-   "mentions_24h_ago": 22,
+   "mentions": 17,
+   "mentions_24h_ago": 18,
    "name": "Ethereum",
    "rank": 2,
    "rank_24h_ago": 2,
@@ -28,512 +28,512 @@
    "upvotes": 99
   },
   {
-   "mentions": 5,
-   "mentions_24h_ago": 1,
+   "mentions": 6,
+   "mentions_24h_ago": 3,
    "name": "Tether",
    "rank": 3,
-   "rank_24h_ago": 5,
+   "rank_24h_ago": 3,
    "ticker": "USDT.X",
-   "upvotes": 11
+   "upvotes": 69
   },
   {
-   "mentions": 2,
-   "mentions_24h_ago": 3,
-   "name": "XRP",
-   "rank": 4,
-   "rank_24h_ago": 4,
-   "ticker": "XRP.X",
-   "upvotes": 16
-  },
-  {
-   "mentions": 1,
-   "mentions_24h_ago": null,
-   "name": "MicroStrategy tokenized stock FTX",
-   "rank": 5,
-   "rank_24h_ago": 76,
-   "ticker": "MSTR.X",
-   "upvotes": 3
-  },
-  {
-   "mentions": 1,
+   "mentions": 6,
    "mentions_24h_ago": 1,
-   "name": "UpToken",
+   "name": "Safe Haven",
+   "rank": 4,
+   "rank_24h_ago": 67,
+   "ticker": "SHA.X",
+   "upvotes": 17
+  },
+  {
+   "mentions": 3,
+   "mentions_24h_ago": 1,
+   "name": "Everest",
+   "rank": 5,
+   "rank_24h_ago": 28,
+   "ticker": "ID.X",
+   "upvotes": 13
+  },
+  {
+   "mentions": 3,
+   "mentions_24h_ago": 1,
+   "name": "USD Coin",
    "rank": 6,
-   "rank_24h_ago": 57,
-   "ticker": "UP.X",
-   "upvotes": 2
+   "rank_24h_ago": 59,
+   "ticker": "USDC.X",
+   "upvotes": 66
   },
   {
    "mentions": 1,
    "mentions_24h_ago": null,
-   "name": "MM Token",
+   "name": "IDCM Token",
    "rank": 7,
    "rank_24h_ago": 0,
-   "ticker": "MM.X",
-   "upvotes": 4
+   "ticker": "IT.X",
+   "upvotes": 13
   },
   {
    "mentions": 1,
    "mentions_24h_ago": 1,
-   "name": "Lukki Operating Token",
+   "name": "Monarch",
    "rank": 8,
-   "rank_24h_ago": 74,
-   "ticker": "LOT.X",
+   "rank_24h_ago": 68,
+   "ticker": "MT.X",
+   "upvotes": 1
+  },
+  {
+   "mentions": 1,
+   "mentions_24h_ago": 1,
+   "name": "MicroStrategy tokenized stock FTX",
+   "rank": 9,
+   "rank_24h_ago": 6,
+   "ticker": "MSTR.X",
    "upvotes": 2
   },
   {
    "mentions": 1,
-   "mentions_24h_ago": null,
-   "name": "BitUP Token",
-   "rank": 9,
-   "rank_24h_ago": 73,
-   "ticker": "BUT.X",
-   "upvotes": 0
-  },
-  {
-   "mentions": 1,
-   "mentions_24h_ago": null,
-   "name": "Port of DeFi Network",
+   "mentions_24h_ago": 1,
+   "name": "MM Token",
    "rank": 10,
-   "rank_24h_ago": 71,
-   "ticker": "PDF.X",
-   "upvotes": 58
+   "rank_24h_ago": 4,
+   "ticker": "MM.X",
+   "upvotes": 4
   }
  ],
  "forum_stocks": [
   {
-   "mentions": 258,
-   "mentions_24h_ago": 286,
-   "name": "SPDR S&amp;P 500 ETF Trust",
-   "rank": 1,
-   "rank_24h_ago": 1,
-   "ticker": "SPY",
-   "upvotes": 1720
-  },
-  {
-   "mentions": 107,
-   "mentions_24h_ago": 146,
-   "name": "Micron Technology",
-   "rank": 2,
-   "rank_24h_ago": 3,
-   "ticker": "MU",
-   "upvotes": 297
-  },
-  {
-   "mentions": 91,
-   "mentions_24h_ago": 169,
-   "name": "NVIDIA",
-   "rank": 3,
-   "rank_24h_ago": 2,
-   "ticker": "NVDA",
-   "upvotes": 333
-  },
-  {
-   "mentions": 86,
-   "mentions_24h_ago": 111,
-   "name": "Invesco QQQ ETF",
-   "rank": 4,
-   "rank_24h_ago": 4,
-   "ticker": "QQQ",
-   "upvotes": 221
-  },
-  {
-   "mentions": 41,
-   "mentions_24h_ago": 29,
-   "name": "Tesla",
-   "rank": 5,
-   "rank_24h_ago": 11,
-   "ticker": "TSLA",
-   "upvotes": 67
-  },
-  {
-   "mentions": 35,
-   "mentions_24h_ago": 54,
-   "name": "DTE Energy",
-   "rank": 6,
-   "rank_24h_ago": 7,
-   "ticker": "DTE",
-   "upvotes": 781
-  },
-  {
-   "mentions": 27,
-   "mentions_24h_ago": 15,
-   "name": "Direxion Shares ETF Trust - Direxion Daily Semiconductor Bull 3X Share",
-   "rank": 7,
-   "rank_24h_ago": 27,
-   "ticker": "SOXL",
-   "upvotes": 83
-  },
-  {
-   "mentions": 22,
-   "mentions_24h_ago": 25,
-   "name": "ON Semiconductor",
-   "rank": 8,
-   "rank_24h_ago": 19,
-   "ticker": "ON",
-   "upvotes": 26
-  },
-  {
-   "mentions": 22,
-   "mentions_24h_ago": 54,
-   "name": "SpaceX",
-   "rank": 9,
-   "rank_24h_ago": 6,
-   "ticker": "SPCX",
-   "upvotes": 36
-  },
-  {
-   "mentions": 19,
-   "mentions_24h_ago": 34,
-   "name": "Alphabet (Google)",
-   "rank": 10,
-   "rank_24h_ago": 9,
-   "ticker": "GOOG",
-   "upvotes": 38
-  },
-  {
-   "mentions": 19,
-   "mentions_24h_ago": 24,
-   "name": "Sandisk",
-   "rank": 11,
-   "rank_24h_ago": 17,
-   "ticker": "SNDK",
-   "upvotes": 115
-  },
-  {
-   "mentions": 18,
-   "mentions_24h_ago": 17,
-   "name": "Vanguard S&amp;P 500 ETF",
-   "rank": 12,
-   "rank_24h_ago": 23,
-   "ticker": "VOO",
-   "upvotes": 56
-  },
-  {
-   "mentions": 15,
-   "mentions_24h_ago": 21,
-   "name": "AMD",
-   "rank": 13,
-   "rank_24h_ago": 18,
-   "ticker": "AMD",
-   "upvotes": 42
-  },
-  {
-   "mentions": 13,
-   "mentions_24h_ago": 17,
-   "name": "BlackRock Institutional Trust Company N.A. - BTC iShares 20+ Year Trea",
-   "rank": 14,
-   "rank_24h_ago": 28,
-   "ticker": "TLT",
-   "upvotes": 27
-  },
-  {
-   "mentions": 13,
-   "mentions_24h_ago": 29,
-   "name": "Alphabet (Google)",
-   "rank": 15,
-   "rank_24h_ago": 10,
-   "ticker": "GOOGL",
-   "upvotes": 20
-  },
-  {
-   "mentions": 12,
-   "mentions_24h_ago": 2,
-   "name": "Nike",
-   "rank": 16,
-   "rank_24h_ago": 114,
-   "ticker": "NKE",
-   "upvotes": 20
-  },
-  {
-   "mentions": 12,
-   "mentions_24h_ago": 16,
-   "name": "Gartner",
-   "rank": 17,
-   "rank_24h_ago": 24,
-   "ticker": "IT",
-   "upvotes": 19
-  },
-  {
-   "mentions": 11,
-   "mentions_24h_ago": 14,
-   "name": "Antero Midstream",
-   "rank": 18,
-   "rank_24h_ago": 26,
-   "ticker": "AM",
-   "upvotes": 17
-  },
-  {
-   "mentions": 11,
-   "mentions_24h_ago": 9,
-   "name": "enCore Energy",
-   "rank": 19,
-   "rank_24h_ago": 42,
-   "ticker": "EU",
-   "upvotes": 48
-  },
-  {
-   "mentions": 10,
-   "mentions_24h_ago": 6,
-   "name": "Reddit",
-   "rank": 20,
-   "rank_24h_ago": 65,
-   "ticker": "RDDT",
-   "upvotes": 22
-  },
-  {
-   "mentions": 9,
-   "mentions_24h_ago": 14,
-   "name": "Microsoft",
-   "rank": 21,
-   "rank_24h_ago": 25,
-   "ticker": "MSFT",
-   "upvotes": 36
-  },
-  {
-   "mentions": 9,
-   "mentions_24h_ago": 16,
-   "name": "Apple",
-   "rank": 22,
-   "rank_24h_ago": 21,
-   "ticker": "AAPL",
-   "upvotes": 21
-  },
-  {
-   "mentions": 9,
-   "mentions_24h_ago": 5,
-   "name": "Allstate",
-   "rank": 23,
-   "rank_24h_ago": 69,
-   "ticker": "ALL",
-   "upvotes": 16
-  },
-  {
-   "mentions": 9,
-   "mentions_24h_ago": 7,
-   "name": "Dow",
-   "rank": 24,
-   "rank_24h_ago": 33,
-   "ticker": "DOW",
-   "upvotes": 35
-  },
-  {
-   "mentions": 9,
-   "mentions_24h_ago": 4,
-   "name": "Eversource Energy",
-   "rank": 25,
-   "rank_24h_ago": 111,
-   "ticker": "ES",
-   "upvotes": 12
-  },
-  {
-   "mentions": 9,
-   "mentions_24h_ago": 2,
-   "name": "Intercontinental Exchange",
-   "rank": 26,
-   "rank_24h_ago": 89,
-   "ticker": "ICE",
-   "upvotes": 12
-  },
-  {
-   "mentions": 9,
-   "mentions_24h_ago": 4,
-   "name": "Wendy\u2019s Company",
-   "rank": 27,
-   "rank_24h_ago": 70,
-   "ticker": "WEN",
-   "upvotes": 9
-  },
-  {
-   "mentions": 9,
-   "mentions_24h_ago": 13,
-   "name": "Moderna",
-   "rank": 28,
-   "rank_24h_ago": 30,
-   "ticker": "MRNA",
-   "upvotes": 17
-  },
-  {
-   "mentions": 9,
-   "mentions_24h_ago": 2,
-   "name": "Vanguard Total Stock Market ETF",
-   "rank": 29,
-   "rank_24h_ago": 130,
-   "ticker": "VTI",
-   "upvotes": 15
-  },
-  {
-   "mentions": 9,
-   "mentions_24h_ago": 11,
-   "name": "Trump Media &amp; Technology Group",
-   "rank": 30,
-   "rank_24h_ago": 31,
-   "ticker": "DJT",
-   "upvotes": 50
-  }
- ],
- "prediction_markets": [
-  {
-   "event": "Fed Decision in January?",
-   "question": "Will the Fed increase interest rates by 25 bps after the January 2027 meeting?",
-   "slug": "fed-decision-in-january-20260729233815502",
-   "volume24h": 848334.0,
-   "yes": 0.915
-  },
-  {
-   "event": "Fed Decision in January?",
-   "question": "Will there be no change in Fed interest rates after the January 2027 meeting?",
-   "slug": "fed-decision-in-january-20260729233815502",
-   "volume24h": 189186.0,
-   "yes": 0.075
-  },
-  {
-   "event": "Will Satoshi move any Bitcoin by...?",
-   "question": "Will Satoshi move any Bitcoin by June 30, 2027?",
-   "slug": "will-satoshi-move-any-bitcoin-in-2026",
-   "volume24h": 144690.0,
-   "yes": 0.175
-  },
-  {
-   "event": "Bitcoin above ___ on January 1?",
-   "question": "Will the price of Bitcoin be above $48,000 on January 1?",
-   "slug": "bitcoin-above-on-january-1-2027",
-   "volume24h": 138885.0,
-   "yes": 0.9775
-  },
-  {
-   "event": "Bitcoin above ___ on January 1?",
-   "question": "Will the price of Bitcoin be above $50,000 on January 1?",
-   "slug": "bitcoin-above-on-january-1-2027",
-   "volume24h": 113300.0,
-   "yes": 0.115
-  },
-  {
-   "event": "Fed Decision in June?",
-   "question": "Will the Fed increase interest rates by 25 bps after the June 2027 meeting?",
-   "slug": "fed-decision-in-june-2027",
-   "volume24h": 63843.0,
-   "yes": 0.415
-  },
-  {
-   "event": "What price will Bitcoin hit December 28-January 3?",
-   "question": "Will Bitcoin reach $52,000 December 28-January 3?",
-   "slug": "what-price-will-bitcoin-hit-december-28-january-3-2027",
-   "volume24h": 35897.0,
-   "yes": 0.165
-  },
-  {
-   "event": "What price will Ethereum hit December 28-January 3?",
-   "question": "Will Ethereum reach $1,700 December 28-January 3?",
-   "slug": "what-price-will-ethereum-hit-december-28-january-3-2027",
-   "volume24h": 35618.0,
-   "yes": 0.24
-  }
- ],
- "wallstreetbets": [
-  {
-   "mentions": 231,
+   "mentions": 152,
    "mentions_24h_ago": 273,
    "name": "SPDR S&amp;P 500 ETF Trust",
    "rank": 1,
    "rank_24h_ago": 1,
    "ticker": "SPY",
-   "upvotes": 1676
+   "upvotes": 305
   },
   {
-   "mentions": 100,
-   "mentions_24h_ago": 144,
-   "name": "Micron Technology",
-   "rank": 2,
-   "rank_24h_ago": 3,
-   "ticker": "MU",
-   "upvotes": 293
-  },
-  {
-   "mentions": 83,
-   "mentions_24h_ago": 155,
-   "name": "NVIDIA",
-   "rank": 3,
-   "rank_24h_ago": 2,
-   "ticker": "NVDA",
-   "upvotes": 283
-  },
-  {
-   "mentions": 80,
-   "mentions_24h_ago": 100,
+   "mentions": 36,
+   "mentions_24h_ago": 89,
    "name": "Invesco QQQ ETF",
-   "rank": 4,
+   "rank": 2,
    "rank_24h_ago": 4,
    "ticker": "QQQ",
-   "upvotes": 213
+   "upvotes": 118
   },
   {
-   "mentions": 40,
-   "mentions_24h_ago": 24,
-   "name": "Tesla",
-   "rank": 5,
-   "rank_24h_ago": 12,
-   "ticker": "TSLA",
-   "upvotes": 66
-  },
-  {
-   "mentions": 29,
-   "mentions_24h_ago": 42,
-   "name": "DTE Energy",
-   "rank": 6,
-   "rank_24h_ago": 8,
-   "ticker": "DTE",
-   "upvotes": 773
-  },
-  {
-   "mentions": 22,
-   "mentions_24h_ago": 25,
-   "name": "ON Semiconductor",
-   "rank": 7,
-   "rank_24h_ago": 17,
-   "ticker": "ON",
-   "upvotes": 26
-  },
-  {
-   "mentions": 20,
-   "mentions_24h_ago": 51,
-   "name": "SpaceX",
-   "rank": 8,
-   "rank_24h_ago": 5,
-   "ticker": "SPCX",
-   "upvotes": 34
-  },
-  {
-   "mentions": 20,
-   "mentions_24h_ago": 15,
-   "name": "Direxion Shares ETF Trust - Direxion Daily Semiconductor Bull 3X Share",
-   "rank": 9,
-   "rank_24h_ago": 22,
-   "ticker": "SOXL",
-   "upvotes": 77
+   "mentions": 32,
+   "mentions_24h_ago": 95,
+   "name": "NVIDIA",
+   "rank": 3,
+   "rank_24h_ago": 3,
+   "ticker": "NVDA",
+   "upvotes": 124
   },
   {
    "mentions": 17,
-   "mentions_24h_ago": 33,
-   "name": "Alphabet (Google)",
-   "rank": 10,
-   "rank_24h_ago": 9,
-   "ticker": "GOOG",
+   "mentions_24h_ago": 36,
+   "name": "DTE Energy",
+   "rank": 4,
+   "rank_24h_ago": 6,
+   "ticker": "DTE",
+   "upvotes": 103
+  },
+  {
+   "mentions": 17,
+   "mentions_24h_ago": 113,
+   "name": "Micron Technology",
+   "rank": 5,
+   "rank_24h_ago": 2,
+   "ticker": "MU",
+   "upvotes": 72
+  },
+  {
+   "mentions": 17,
+   "mentions_24h_ago": 7,
+   "name": "United States Commodity Funds LLC - United States Oil Fund",
+   "rank": 6,
+   "rank_24h_ago": 44,
+   "ticker": "USO",
+   "upvotes": 1021
+  },
+  {
+   "mentions": 15,
+   "mentions_24h_ago": 1,
+   "name": "Jingdong Mall",
+   "rank": 7,
+   "rank_24h_ago": 380,
+   "ticker": "JD",
+   "upvotes": 128
+  },
+  {
+   "mentions": 14,
+   "mentions_24h_ago": 11,
+   "name": "enCore Energy",
+   "rank": 8,
+   "rank_24h_ago": 36,
+   "ticker": "EU",
+   "upvotes": 48
+  },
+  {
+   "mentions": 12,
+   "mentions_24h_ago": 19,
+   "name": "Vanguard S&amp;P 500 ETF",
+   "rank": 9,
+   "rank_24h_ago": 11,
+   "ticker": "VOO",
    "upvotes": 22
+  },
+  {
+   "mentions": 11,
+   "mentions_24h_ago": 2,
+   "name": "W&amp;T Offshore",
+   "rank": 10,
+   "rank_24h_ago": 115,
+   "ticker": "WTI",
+   "upvotes": 16
+  },
+  {
+   "mentions": 9,
+   "mentions_24h_ago": 2,
+   "name": "TSMC",
+   "rank": 11,
+   "rank_24h_ago": 143,
+   "ticker": "TSM",
+   "upvotes": 19
+  },
+  {
+   "mentions": 9,
+   "mentions_24h_ago": 14,
+   "name": "AMD",
+   "rank": 12,
+   "rank_24h_ago": 17,
+   "ticker": "AMD",
+   "upvotes": 26
+  },
+  {
+   "mentions": 9,
+   "mentions_24h_ago": 3,
+   "name": "Netflix",
+   "rank": 13,
+   "rank_24h_ago": 86,
+   "ticker": "NFLX",
+   "upvotes": 53
+  },
+  {
+   "mentions": 9,
+   "mentions_24h_ago": null,
+   "name": "Capital One",
+   "rank": 14,
+   "rank_24h_ago": 0,
+   "ticker": "COF",
+   "upvotes": 66
+  },
+  {
+   "mentions": 8,
+   "mentions_24h_ago": 5,
+   "name": "iQIYI",
+   "rank": 15,
+   "rank_24h_ago": 63,
+   "ticker": "IQ",
+   "upvotes": 28
+  },
+  {
+   "mentions": 8,
+   "mentions_24h_ago": 4,
+   "name": "New York Times",
+   "rank": 16,
+   "rank_24h_ago": 78,
+   "ticker": "NYT",
+   "upvotes": 126
+  },
+  {
+   "mentions": 8,
+   "mentions_24h_ago": 8,
+   "name": "Palantir",
+   "rank": 17,
+   "rank_24h_ago": 20,
+   "ticker": "PLTR",
+   "upvotes": 30
+  },
+  {
+   "mentions": 7,
+   "mentions_24h_ago": 26,
+   "name": "Direxion Shares ETF Trust - Direxion Daily Semiconductor Bull 3X Share",
+   "rank": 18,
+   "rank_24h_ago": 8,
+   "ticker": "SOXL",
+   "upvotes": 29
+  },
+  {
+   "mentions": 7,
+   "mentions_24h_ago": 3,
+   "name": "ETF Series Solutions Trust - Point Bridge GOP Stock Tracker ETF",
+   "rank": 19,
+   "rank_24h_ago": 97,
+   "ticker": "MAGA",
+   "upvotes": 47
+  },
+  {
+   "mentions": 6,
+   "mentions_24h_ago": null,
+   "name": "BlackRock Institutional Trust Company N.A. - iShares MSCI UAE ETF",
+   "rank": 20,
+   "rank_24h_ago": 0,
+   "ticker": "UAE",
+   "upvotes": 14
+  },
+  {
+   "mentions": 6,
+   "mentions_24h_ago": 23,
+   "name": "SpaceX",
+   "rank": 21,
+   "rank_24h_ago": 10,
+   "ticker": "SPCX",
+   "upvotes": 65
+  },
+  {
+   "mentions": 6,
+   "mentions_24h_ago": null,
+   "name": "Citizens Inc",
+   "rank": 22,
+   "rank_24h_ago": 538,
+   "ticker": "CIA",
+   "upvotes": 200
+  },
+  {
+   "mentions": 5,
+   "mentions_24h_ago": 7,
+   "name": "International Paper",
+   "rank": 23,
+   "rank_24h_ago": 30,
+   "ticker": "IP",
+   "upvotes": 24
+  },
+  {
+   "mentions": 5,
+   "mentions_24h_ago": 13,
+   "name": "Gartner",
+   "rank": 24,
+   "rank_24h_ago": 18,
+   "ticker": "IT",
+   "upvotes": 10
+  },
+  {
+   "mentions": 5,
+   "mentions_24h_ago": 6,
+   "name": "Boyd Gaming",
+   "rank": 25,
+   "rank_24h_ago": 50,
+   "ticker": "BYD",
+   "upvotes": 14
+  },
+  {
+   "mentions": 5,
+   "mentions_24h_ago": 6,
+   "name": "Bloom Energy",
+   "rank": 26,
+   "rank_24h_ago": 64,
+   "ticker": "BE",
+   "upvotes": 11
+  },
+  {
+   "mentions": 5,
+   "mentions_24h_ago": 5,
+   "name": "BlackBerry",
+   "rank": 27,
+   "rank_24h_ago": 51,
+   "ticker": "BB",
+   "upvotes": 68
+  },
+  {
+   "mentions": 5,
+   "mentions_24h_ago": 15,
+   "name": "Alphabet (Google)",
+   "rank": 28,
+   "rank_24h_ago": 16,
+   "ticker": "GOOGL",
+   "upvotes": 74
+  },
+  {
+   "mentions": 5,
+   "mentions_24h_ago": 4,
+   "name": "Ticketplus",
+   "rank": 29,
+   "rank_24h_ago": 59,
+   "ticker": "TP",
+   "upvotes": 15
+  },
+  {
+   "mentions": 4,
+   "mentions_24h_ago": 8,
+   "name": "Amazon",
+   "rank": 30,
+   "rank_24h_ago": 38,
+   "ticker": "AMZN",
+   "upvotes": 62
+  }
+ ],
+ "prediction_markets": [
+  {
+   "event": "Fed Decision in January?",
+   "question": "Will there be no change in Fed interest rates after the January 2027 meeting?",
+   "slug": "fed-decision-in-january-20260729233815502",
+   "volume24h": 312354.0,
+   "yes": 0.07
+  },
+  {
+   "event": "Fed Decision in January?",
+   "question": "Will the Fed increase interest rates by 25 bps after the January 2027 meeting?",
+   "slug": "fed-decision-in-january-20260729233815502",
+   "volume24h": 192747.0,
+   "yes": 0.915
+  },
+  {
+   "event": "Bitcoin above ___ on January 2?",
+   "question": "Will the price of Bitcoin be above $46,000 on January 2?",
+   "slug": "bitcoin-above-on-january-2-2027",
+   "volume24h": 131955.0,
+   "yes": 0.9465
+  },
+  {
+   "event": "Bitcoin above ___ on January 2?",
+   "question": "Will the price of Bitcoin be above $48,000 on January 2?",
+   "slug": "bitcoin-above-on-january-2-2027",
+   "volume24h": 126899.0,
+   "yes": 0.065
+  },
+  {
+   "event": "What price will Bitcoin hit in January?",
+   "question": "Will Bitcoin dip to $40,000 in January?",
+   "slug": "what-price-will-bitcoin-hit-in-january-2027",
+   "volume24h": 87730.0,
+   "yes": 0.335
+  },
+  {
+   "event": "What price will Bitcoin hit in January?",
+   "question": "Will Bitcoin dip to $35,000 in January?",
+   "slug": "what-price-will-bitcoin-hit-in-january-2027",
+   "volume24h": 86261.0,
+   "yes": 0.135
+  },
+  {
+   "event": "What price will Bitcoin hit December 28-January 3?",
+   "question": "Will Bitcoin dip to $46,000 December 28-January 3?",
+   "slug": "what-price-will-bitcoin-hit-december-28-january-3-2027",
+   "volume24h": 83840.0,
+   "yes": 0.485
+  },
+  {
+   "event": "What price will Bitcoin hit December 28-January 3?",
+   "question": "Will Bitcoin dip to $44,000 December 28-January 3?",
+   "slug": "what-price-will-bitcoin-hit-december-28-january-3-2027",
+   "volume24h": 82778.0,
+   "yes": 0.1145
+  }
+ ],
+ "wallstreetbets": [
+  {
+   "mentions": 136,
+   "mentions_24h_ago": 246,
+   "name": "SPDR S&amp;P 500 ETF Trust",
+   "rank": 1,
+   "rank_24h_ago": 1,
+   "ticker": "SPY",
+   "upvotes": 240
+  },
+  {
+   "mentions": 27,
+   "mentions_24h_ago": 84,
+   "name": "Invesco QQQ ETF",
+   "rank": 2,
+   "rank_24h_ago": 4,
+   "ticker": "QQQ",
+   "upvotes": 59
+  },
+  {
+   "mentions": 26,
+   "mentions_24h_ago": 87,
+   "name": "NVIDIA",
+   "rank": 3,
+   "rank_24h_ago": 3,
+   "ticker": "NVDA",
+   "upvotes": 111
+  },
+  {
+   "mentions": 16,
+   "mentions_24h_ago": 106,
+   "name": "Micron Technology",
+   "rank": 4,
+   "rank_24h_ago": 2,
+   "ticker": "MU",
+   "upvotes": 71
+  },
+  {
+   "mentions": 15,
+   "mentions_24h_ago": 1,
+   "name": "Jingdong Mall",
+   "rank": 5,
+   "rank_24h_ago": 294,
+   "ticker": "JD",
+   "upvotes": 128
+  },
+  {
+   "mentions": 15,
+   "mentions_24h_ago": 7,
+   "name": "United States Commodity Funds LLC - United States Oil Fund",
+   "rank": 6,
+   "rank_24h_ago": 33,
+   "ticker": "USO",
+   "upvotes": 977
+  },
+  {
+   "mentions": 10,
+   "mentions_24h_ago": 1,
+   "name": "W&amp;T Offshore",
+   "rank": 7,
+   "rank_24h_ago": 234,
+   "ticker": "WTI",
+   "upvotes": 15
+  },
+  {
+   "mentions": 9,
+   "mentions_24h_ago": 30,
+   "name": "DTE Energy",
+   "rank": 8,
+   "rank_24h_ago": 6,
+   "ticker": "DTE",
+   "upvotes": 50
+  },
+  {
+   "mentions": 8,
+   "mentions_24h_ago": 3,
+   "name": "iQIYI",
+   "rank": 9,
+   "rank_24h_ago": 68,
+   "ticker": "IQ",
+   "upvotes": 28
+  },
+  {
+   "mentions": 8,
+   "mentions_24h_ago": 7,
+   "name": "enCore Energy",
+   "rank": 10,
+   "rank_24h_ago": 38,
+   "ticker": "EU",
+   "upvotes": 34
   }
  ],
  "wikipedia": {
   "BTC-USD": {
-   "date": "2026-12-31",
-   "median_28d": 3644.0,
-   "ratio": 0.56,
-   "views": 2057
+   "date": "2027-01-01",
+   "median_28d": 3558.5,
+   "ratio": 0.53,
+   "views": 1869
   },
   "ETH-USD": {
-   "date": "2026-12-31",
-   "median_28d": 570.0,
-   "ratio": 0.74,
-   "views": 421
+   "date": "2027-01-01",
+   "median_28d": 558.0,
+   "ratio": 0.66,
+   "views": 366
   }
  }
 }
